@@ -1,5 +1,9 @@
 # S&P 500 fraud disclosure discovery
 
+**New, separate project:** [IC3 trend analysis, rankings, clustering, and graphs](ic3/README.md).
+Run `ic3_analysis.py` after installing `requirements-ic3.txt`. This does not run
+the EDGAR scan. Live IC3 source extraction still needs validation; see the IC3 notes.
+
 ## Draft annual-cost worksheet
 
 Run `python3 fraud_costs.py` on Debian (or `python fraud_costs.py` on Windows).

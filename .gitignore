@@ -5,3 +5,7 @@ results/
 # Preserve private/local inputs from earlier versions outside Git.
 inputs/*.json
 data/
+ic3_results/
+ic3/input/*.pdf
+ic3/input/category_data.csv
+.venv/
