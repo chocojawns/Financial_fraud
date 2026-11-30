@@ -24,122 +24,250 @@ ROOT = Path(__file__).resolve().parent
 SEEDS = [11, 23, 42, 67, 101]
 
 
+# STEP 2: Calculate the measurements we want to study.
 def add_metrics(frame):
-    data = frame.copy().sort_values(['category', 'year'])
-    data['loss_per_reported_count_usd'] = data['reported_loss_usd'].div(data['reported_count'].where(data['reported_count'] > 0))
-    data['loss_yoy_percent'] = np.nan
-    data['count_yoy_percent'] = np.nan
-    data['count_effect_usd'] = np.nan
-    data['severity_effect_usd'] = np.nan
-    for category, group in data.groupby('category'):
+    data = frame.copy().sort_values(["category", "year"])
+
+    # A missing or zero count cannot be used as a denominator.
+    valid_counts = data["reported_count"].where(data["reported_count"] > 0)
+    data["loss_per_reported_count_usd"] = data["reported_loss_usd"] / valid_counts
+
+    data["loss_yoy_percent"] = np.nan
+    data["count_yoy_percent"] = np.nan
+    data["count_effect_usd"] = np.nan
+    data["severity_effect_usd"] = np.nan
+
+    for category, category_data in data.groupby("category"):
         previous = None
-        for index, row in group.iterrows():
-            if previous is not None and row['year'] == previous['year'] + 1:
-                old_loss, old_count = previous['reported_loss_usd'], previous['reported_count']
-                if pd.notna(old_loss) and old_loss > 0 and pd.notna(row['reported_loss_usd']):
-                    data.loc[index, 'loss_yoy_percent'] = 100 * (row['reported_loss_usd'] / old_loss - 1)
-                same_unit = row['count_unit'] == previous['count_unit']
-                if same_unit and pd.notna(old_count) and old_count > 0 and pd.notna(row['reported_count']):
-                    data.loc[index, 'count_yoy_percent'] = 100 * (row['reported_count'] / old_count - 1)
-                old_severity = previous['loss_per_reported_count_usd']
-                severity = row['loss_per_reported_count_usd']
-                if same_unit and pd.notna(old_severity) and pd.notna(severity):
-                    count = row['reported_count']
-                    data.loc[index, 'count_effect_usd'] = (count - old_count) * (severity + old_severity) / 2
-                    data.loc[index, 'severity_effect_usd'] = (severity - old_severity) * (count + old_count) / 2
-            previous = row
+
+        for row_number, current in category_data.iterrows():
+            if previous is None:
+                previous = current
+                continue
+
+            # Do not calculate an annual change across a missing year.
+            consecutive_years = current["year"] == previous["year"] + 1
+            if not consecutive_years:
+                previous = current
+                continue
+
+            old_loss = previous["reported_loss_usd"]
+            new_loss = current["reported_loss_usd"]
+            old_count = previous["reported_count"]
+            new_count = current["reported_count"]
+            same_unit = current["count_unit"] == previous["count_unit"]
+
+            if pd.notna(old_loss) and old_loss > 0 and pd.notna(new_loss):
+                loss_change_percent = (new_loss / old_loss - 1) * 100
+                data.loc[row_number, "loss_yoy_percent"] = loss_change_percent
+
+            if same_unit and pd.notna(old_count) and old_count > 0 and pd.notna(new_count):
+                count_change_percent = (new_count / old_count - 1) * 100
+                data.loc[row_number, "count_yoy_percent"] = count_change_percent
+
+            old_severity = previous["loss_per_reported_count_usd"]
+            new_severity = current["loss_per_reported_count_usd"]
+
+            # Split the dollar change into frequency and severity contributions.
+            # This is an arithmetic explanation, not proof of a cause.
+            if same_unit and pd.notna(old_severity) and pd.notna(new_severity):
+                change_in_count = new_count - old_count
+                change_in_severity = new_severity - old_severity
+                average_count = (new_count + old_count) / 2
+                average_severity = (new_severity + old_severity) / 2
+
+                data.loc[row_number, "count_effect_usd"] = change_in_count * average_severity
+                data.loc[row_number, "severity_effect_usd"] = change_in_severity * average_count
+
+            previous = current
+
     return data
 
 
 def category_trends(data):
     rows = []
-    for category, group in data.groupby('category'):
-        group = group.sort_values('year')
-        all_years = set(group['year']) == set(YEARS)
-        loss_full = all_years and group['reported_loss_usd'].notna().all()
-        count_full = all_years and group['reported_count'].notna().all()
-        full = loss_full and count_full
-        units = group.loc[group['reported_count'].notna(), 'count_unit'].dropna()
-        same_unit = units.nunique() == 1
-        first, last = group.iloc[0], group.iloc[-1]
-        loss_cagr = (100 * ((last['reported_loss_usd'] / first['reported_loss_usd']) ** (1 / (YEARS[-1] - YEARS[0])) - 1)
-                     if loss_full and first['reported_loss_usd'] > 0 else np.nan)
-        count_cagr = (100 * ((last['reported_count'] / first['reported_count']) ** (1 / (YEARS[-1] - YEARS[0])) - 1)
-                      if count_full and same_unit and first['reported_count'] > 0 else np.nan)
-        rows.append({'category': category, 'observed_years': len(group), 'complete_numeric_panel': full,
-                     'consistent_count_unit': same_unit, 'first_year': first['year'], 'last_year': last['year'],
-                     'complete_loss_panel': loss_full, 'complete_count_panel': count_full,
-                     'count_units': ' | '.join(sorted(set(units.astype(str)))),
-                     'source_label_variants': ' | '.join(sorted(set(group.get('source_category', group['category']).dropna().astype(str)))),
-                     'loss_years': ' | '.join(map(str, group.loc[group['reported_loss_usd'].notna(), 'year'])),
-                     'count_years': ' | '.join(map(str, group.loc[group['reported_count'].notna(), 'year'])),
-                     'first_loss_usd': first['reported_loss_usd'], 'last_loss_usd': last['reported_loss_usd'],
-                     'nominal_loss_cagr_percent': loss_cagr, 'count_cagr_percent': count_cagr})
+    number_of_intervals = YEARS[-1] - YEARS[0]
+
+    for category, category_data in data.groupby("category"):
+        category_data = category_data.sort_values("year")
+        all_years_present = set(category_data["year"]) == set(YEARS)
+        losses_complete = all_years_present and category_data["reported_loss_usd"].notna().all()
+        counts_complete = all_years_present and category_data["reported_count"].notna().all()
+
+        observed_counts = category_data[category_data["reported_count"].notna()]
+        units = observed_counts["count_unit"].dropna()
+        same_count_unit = units.nunique() == 1
+        first = category_data.iloc[0]
+        last = category_data.iloc[-1]
+
+        loss_cagr = np.nan
+        if losses_complete and first["reported_loss_usd"] > 0:
+            loss_ratio = last["reported_loss_usd"] / first["reported_loss_usd"]
+            loss_cagr = (loss_ratio ** (1 / number_of_intervals) - 1) * 100
+
+        count_cagr = np.nan
+        if counts_complete and same_count_unit and first["reported_count"] > 0:
+            count_ratio = last["reported_count"] / first["reported_count"]
+            count_cagr = (count_ratio ** (1 / number_of_intervals) - 1) * 100
+
+        labels = category_data.get("source_category", category_data["category"]).dropna()
+        loss_years = category_data.loc[category_data["reported_loss_usd"].notna(), "year"]
+        count_years = category_data.loc[category_data["reported_count"].notna(), "year"]
+
+        rows.append({
+            "category": category,
+            "observed_years": len(category_data),
+            "complete_numeric_panel": losses_complete and counts_complete,
+            "consistent_count_unit": same_count_unit,
+            "first_year": first["year"],
+            "last_year": last["year"],
+            "complete_loss_panel": losses_complete,
+            "complete_count_panel": counts_complete,
+            "count_units": " | ".join(sorted(set(units.astype(str)))),
+            "source_label_variants": " | ".join(sorted(set(labels.astype(str)))),
+            "loss_years": " | ".join(map(str, loss_years)),
+            "count_years": " | ".join(map(str, count_years)),
+            "first_loss_usd": first["reported_loss_usd"],
+            "last_loss_usd": last["reported_loss_usd"],
+            "nominal_loss_cagr_percent": loss_cagr,
+            "count_cagr_percent": count_cagr,
+        })
+
     return pd.DataFrame(rows)
 
 
-@threadpool_limits.wrap(limits=1)
+# STEP 4: Group latest-year categories by reporting volume and financial severity.
 def cluster_categories(latest):
-    eligible = latest.loc[(latest['reported_count'] > 0) & latest['reported_loss_usd'].notna()].copy()
+    enough_count = latest["reported_count"] > 0
+    loss_available = latest["reported_loss_usd"].notna()
+    eligible = latest[enough_count & loss_available].copy()
+
     if len(eligible) < 10:
-        raise ValueError('Need at least 10 category observations for exploratory clustering, not five annual totals.')
-    if eligible['count_unit'].nunique() != 1:
-        raise ValueError('Latest-year categories have incompatible count units')
-    raw = eligible[['reported_count', 'loss_per_reported_count_usd']].to_numpy(float)
-    transformed = StandardScaler().fit_transform(np.log1p(raw))
-    unique = len(np.unique(transformed, axis=0))
-    max_k = min(8, len(eligible) - 1, unique - 1)
-    if max_k < 2:
-        raise ValueError('Insufficient distinct observations for silhouette comparison')
-    scores = []
-    fitted = {}
-    for k in range(2, max_k + 1):
-        samples, labels_by_seed, minimum_sizes = [], [], []
+        raise ValueError("Need at least 10 crime categories for exploratory clustering")
+    if eligible["count_unit"].nunique() != 1:
+        raise ValueError("Latest-year categories have incompatible count units")
+
+    # Two features. Total loss is not added because count × severity already gives loss.
+    raw_features = eligible[["reported_count", "loss_per_reported_count_usd"]].to_numpy(float)
+    log_features = np.log1p(raw_features)
+    scaled_features = StandardScaler().fit_transform(log_features)
+
+    unique_points = len(np.unique(scaled_features, axis=0))
+    largest_k = min(8, len(eligible) - 1, unique_points - 1)
+    if largest_k < 2:
+        raise ValueError("Insufficient distinct observations for silhouette comparison")
+
+    score_rows = []
+    saved_models = {}
+
+    for k in range(2, largest_k + 1):
+        silhouette_scores = []
+        seed_labels = []
+        smallest_groups = []
+
+        # Repeat with five fixed seeds to check whether the result is stable.
         for seed in SEEDS:
-            model = KMeans(n_clusters=k, n_init=20, random_state=seed).fit(transformed)
+            model = KMeans(n_clusters=k, n_init=20, random_state=seed)
+            # This only limits CPU threads; it does not change the math.
+            with threadpool_limits(limits=1):
+                model.fit(scaled_features)
             labels = model.labels_
+
             if len(np.unique(labels)) != k:
                 continue
-            samples.append(silhouette_score(transformed, labels))
-            labels_by_seed.append(labels)
-            minimum_sizes.append(int(np.bincount(labels).min()))
+
+            silhouette_scores.append(silhouette_score(scaled_features, labels))
+            seed_labels.append(labels)
+            smallest_groups.append(int(np.bincount(labels).min()))
             if seed == 42:
-                fitted[k] = model
-        if samples:
-            scores.append({'k': k, 'mean_silhouette': float(np.mean(samples)),
-                           'std_silhouette': float(np.std(samples)),
-                           'minimum_cluster_size_across_seeds': min(minimum_sizes),
-                           'mean_ari_against_first_seed': float(np.mean([adjusted_rand_score(labels_by_seed[0], x)
-                                                                        for x in labels_by_seed]))})
-    if not scores:
-        raise ValueError('No valid silhouette candidates')
-    scores = pd.DataFrame(scores).sort_values('k')
-    winner = scores.sort_values(['mean_silhouette', 'k'], ascending=[False, True]).iloc[0]
-    best_k = int(winner['k'])
-    labels = fitted[best_k].labels_
-    # Relabel by median severity so labels are stable for display, not risk grades.
-    mapping = {old: new + 1 for new, old in enumerate(sorted(set(labels), key=lambda x: np.median(raw[labels == x, 1])))}
-    eligible['cluster'] = [mapping[x] for x in labels]
-    alternative = KMeans(n_clusters=best_k, n_init=50, random_state=42).fit_predict(StandardScaler().fit_transform(raw))
-    sensitivity = {'selected_k': best_k, 'tested_k_min': 2, 'tested_k_max': max_k,
-                   'selected_mean_silhouette': float(winner['mean_silhouette']),
-                   'selected_min_cluster_size': int(winner['minimum_cluster_size_across_seeds']),
-                   'raw_vs_log_adjusted_rand_index': float(adjusted_rand_score(labels, alternative)),
-                   'features': ['log1p(reported_count)', 'log1p(reported_loss_usd / reported_count)'],
-                   'scaling': 'StandardScaler on log1p features', 'seeds': SEEDS,
-                   'note': 'Highest mean silhouette among tested k; exploratory, not proof of natural crime groups.'}
-    profiles = eligible.groupby('cluster').agg(categories=('category', 'size'),
-        median_count=('reported_count', 'median'), median_loss_per_count_usd=('loss_per_reported_count_usd', 'median'),
-        median_total_loss_usd=('reported_loss_usd', 'median')).reset_index()
-    volume_median = eligible['reported_count'].median()
-    severity_median = eligible['loss_per_reported_count_usd'].median()
-    profiles['volume_profile'] = np.where(profiles['median_count'] >= volume_median, 'higher', 'lower')
-    profiles['severity_profile'] = np.where(profiles['median_loss_per_count_usd'] >= severity_median, 'higher', 'lower')
-    profiles['category_examples'] = ['; '.join(eligible.loc[eligible.cluster == label, 'category'].head(5))
-                                    for label in profiles['cluster']]
+                saved_models[k] = model
+
+        if not silhouette_scores:
+            continue
+
+        agreement_scores = []
+        for labels in seed_labels:
+            agreement_scores.append(adjusted_rand_score(seed_labels[0], labels))
+
+        score_rows.append({
+            "k": k,
+            "mean_silhouette": float(np.mean(silhouette_scores)),
+            "std_silhouette": float(np.std(silhouette_scores)),
+            "minimum_cluster_size_across_seeds": min(smallest_groups),
+            "mean_ari_against_first_seed": float(np.mean(agreement_scores)),
+        })
+
+    if not score_rows:
+        raise ValueError("No valid silhouette candidates")
+
+    scores = pd.DataFrame(score_rows).sort_values("k")
+    # Higher silhouette is better. Break an exact tie in favor of fewer clusters.
+    ordered_scores = scores.sort_values(["mean_silhouette", "k"], ascending=[False, True])
+    winning_row = ordered_scores.iloc[0]
+    best_k = int(winning_row["k"])
+    labels = saved_models[best_k].labels_
+
+    # Give clusters reproducible display labels, ordered by median severity.
+    cluster_medians = []
+    for old_label in sorted(set(labels)):
+        median = np.median(raw_features[labels == old_label, 1])
+        cluster_medians.append((median, old_label))
+    cluster_medians.sort()
+
+    label_map = {}
+    for new_label, pair in enumerate(cluster_medians, start=1):
+        old_label = pair[1]
+        label_map[old_label] = new_label
+    eligible["cluster"] = [label_map[label] for label in labels]
+
+    # Check whether removing the log transform substantially changes assignments.
+    unlogged_features = StandardScaler().fit_transform(raw_features)
+    alternative_model = KMeans(n_clusters=best_k, n_init=50, random_state=42)
+    with threadpool_limits(limits=1):
+        alternative_labels = alternative_model.fit_predict(unlogged_features)
+
+    sensitivity = {
+        "selected_k": best_k,
+        "tested_k_min": 2,
+        "tested_k_max": largest_k,
+        "selected_mean_silhouette": float(winning_row["mean_silhouette"]),
+        "selected_min_cluster_size": int(winning_row["minimum_cluster_size_across_seeds"]),
+        "raw_vs_log_adjusted_rand_index": float(adjusted_rand_score(labels, alternative_labels)),
+        "features": ["log1p(reported_count)", "log1p(reported_loss_usd / reported_count)"],
+        "scaling": "StandardScaler on log1p features",
+        "seeds": SEEDS,
+        "note": "Highest mean silhouette among tested k; exploratory, not proof of natural crime groups.",
+    }
+
+    profile_rows = []
+    for cluster_number, group in eligible.groupby("cluster"):
+        profile_rows.append({
+            "cluster": cluster_number,
+            "categories": len(group),
+            "median_count": group["reported_count"].median(),
+            "median_loss_per_count_usd": group["loss_per_reported_count_usd"].median(),
+            "median_total_loss_usd": group["reported_loss_usd"].median(),
+        })
+    profiles = pd.DataFrame(profile_rows)
+    overall_count = eligible["reported_count"].median()
+    overall_severity = eligible["loss_per_reported_count_usd"].median()
+
+    volume_labels = []
+    severity_labels = []
+    category_examples = []
+    for row in profiles.itertuples():
+        volume_labels.append("higher" if row.median_count >= overall_count else "lower")
+        severity_labels.append("higher" if row.median_loss_per_count_usd >= overall_severity else "lower")
+        example_names = eligible.loc[eligible["cluster"] == row.cluster, "category"].head(5)
+        category_examples.append("; ".join(example_names))
+
+    profiles["volume_profile"] = volume_labels
+    profiles["severity_profile"] = severity_labels
+    profiles["category_examples"] = category_examples
     return eligible, scores, profiles, sensitivity
 
 
+# STEP 5: Draw graphs, with units written on every axis.
 def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
     def save(fig, name):
@@ -152,9 +280,11 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
         values = latest.dropna(subset=['reported_loss_usd']).sort_values(['reported_loss_usd', 'category'], ascending=[ascending, True]).head(10)
         fig, ax = plt.subplots(figsize=(11, 6))
         ax.barh(values['category'], values['reported_loss_usd'] / 1e6, color='#276e9e' if ascending else '#ba573b')
-        ax.invert_yaxis(); ax.set_xlabel('Reported losses (USD millions; nominal, not inflation adjusted)')
+        ax.invert_yaxis()
+        ax.set_xlabel('Reported losses (USD millions; nominal, not inflation adjusted)')
         ax.set_title(f'{int(latest.year.iloc[0])}: {title}', loc='left', fontweight='bold')
-        ax.set_xlim(left=0); ax.grid(axis='x', alpha=.15)
+        ax.set_xlim(left=0)
+        ax.grid(axis='x', alpha=.15)
         save(fig, name)
     panels = category_trends(data)
     full = panels.loc[panels['complete_loss_panel'], 'category']
@@ -166,9 +296,14 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     for name in names:
         group = data[data['category'] == name].sort_values('year')
         ax.plot(group['year'], group['reported_loss_usd'] / 1e9, marker='o', label=name)
-    ax.set_xticks(YEARS); ax.set_xlabel('Report year'); ax.set_ylabel('Reported losses (USD billions; nominal)')
-    ax.set_ylim(bottom=0); ax.set_title('Five-year loss trends: five largest comparable categories', loc='left')
-    ax.legend(fontsize=8); ax.grid(alpha=.15); save(fig, '03_loss_trends')
+    ax.set_xticks(YEARS)
+    ax.set_xlabel('Report year')
+    ax.set_ylabel('Reported losses (USD billions; nominal)')
+    ax.set_ylim(bottom=0)
+    ax.set_title('Five-year loss trends: five largest comparable categories', loc='left')
+    ax.legend(fontsize=8)
+    ax.grid(alpha=.15)
+    save(fig, '03_loss_trends')
     fig, ax = plt.subplots(figsize=(11, 6))
     count_panel = panels.loc[panels['complete_count_panel'] & panels['consistent_count_unit'], 'category']
     source_unit = clustered['count_unit'].iloc[0]
@@ -177,17 +312,22 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
         group = data[data['category'] == name].sort_values('year')
         ax.plot(group['year'], group['reported_count'] / 1000, marker='o', label=name)
     unit = clustered['count_unit'].iloc[0].replace('_', ' ')
-    ax.set_xticks(YEARS); ax.set_xlabel('Report year'); ax.set_ylabel(f'{unit.capitalize()} (thousands)')
-    ax.set_ylim(bottom=0); ax.set_title('Frequency trends: complete series with consistent source count units', loc='left')
+    ax.set_xticks(YEARS)
+    ax.set_xlabel('Report year')
+    ax.set_ylabel(f'{unit.capitalize()} (thousands)')
+    ax.set_ylim(bottom=0)
+    ax.set_title('Frequency trends: complete series with consistent source count units', loc='left')
     if count_names:
         ax.legend(fontsize=8)
     else:
         ax.text(.5, .5, 'No comparable five-year count series.\nSource count units or coverage changed.\nLoss trends are analyzed separately.',
                 ha='center', va='center', transform=ax.transAxes)
-    ax.grid(alpha=.15); save(fig, '04_frequency_trends')
+    ax.grid(alpha=.15)
+    save(fig, '04_frequency_trends')
     values = latest.dropna(subset=['loss_per_reported_count_usd']).nlargest(10, 'loss_per_reported_count_usd')
     fig, ax = plt.subplots(figsize=(11, 6))
-    ax.barh(values['category'], values['loss_per_reported_count_usd'], color='#6b5a9a'); ax.invert_yaxis()
+    ax.barh(values['category'], values['loss_per_reported_count_usd'], color='#6b5a9a')
+    ax.invert_yaxis()
     ax.xaxis.set_major_formatter(FuncFormatter(lambda x, pos: f'${x:,.0f}'))
     ax.set_xlabel(f'Reported loss divided by {unit} (USD per source-table count)')
     ax.set_title('Highest reported loss per count — not the median victim loss', loc='left')
@@ -195,9 +335,12 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     fig, ax = plt.subplots(figsize=(9, 5))
     ax.errorbar(scores['k'], scores['mean_silhouette'], yerr=scores['std_silhouette'], marker='o', capsize=4)
     ax.axvline(selected_k, color='#ba573b', linestyle='--', label=f'Highest tested mean: k={selected_k}')
-    ax.set_xticks(scores['k']); ax.set_ylim(-1, 1); ax.set_xlabel('Number of clusters (k)')
+    ax.set_xticks(scores['k'])
+    ax.set_ylim(-1, 1)
+    ax.set_xlabel('Number of clusters (k)')
     ax.set_ylabel('Mean silhouette score (−1 to 1); error bars = seed SD')
-    ax.set_title('Silhouette selection on standardized log features'); ax.legend()
+    ax.set_title('Silhouette selection on standardized log features')
+    ax.legend()
     save(fig, '06_silhouette')
     fig, ax = plt.subplots(figsize=(11, 6))
     for label, group in clustered.groupby('cluster'):
@@ -205,32 +348,53 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     for _, row in clustered.nlargest(8, 'reported_loss_usd').iterrows():
         ax.annotate(row['category'], (row['reported_count'], row['loss_per_reported_count_usd']),
                     xytext=(4, 4), textcoords='offset points', fontsize=8)
-    ax.set_xscale('log'); ax.set_yscale('symlog', linthresh=1)
+    ax.set_xscale('log')
+    ax.set_yscale('symlog', linthresh=1)
     ax.yaxis.set_major_formatter(FuncFormatter(lambda x, pos: f'${x:,.0f}'))
     ax.set_xlabel(f'{unit.capitalize()} (log scale)')
     ax.set_ylabel('Reported USD loss per source count (symlog; linear from $0 to $1)')
-    ax.set_title('Category profiles: volume versus financial severity'); ax.legend(); ax.grid(alpha=.15)
+    ax.set_title('Category profiles: volume versus financial severity')
+    ax.legend()
+    ax.grid(alpha=.15)
     save(fig, '07_clusters')
 
 
 def write_report(folder, data, latest, trends, profiles, sensitivity, source_method):
     top = latest.nlargest(10, 'reported_loss_usd')
     bottom = latest.nsmallest(10, 'reported_loss_usd')
+    def number(value, money=False):
+        if pd.isna(value):
+            return "Not available"
+        if money:
+            return f"${value:,.2f}"
+        return f"{value:,.0f}"
+
     def table(frame):
-        def number(value, money=False):
-            if pd.isna(value):
-                return 'Not available'
-            return f'${value:,.2f}' if money else f'{value:,.0f}'
-        return '\n'.join(f'| {r.category} | {number(r.reported_count)} | {number(r.reported_loss_usd, True)} | '
-                         f'{number(r.loss_per_reported_count_usd, True)} |' for r in frame.itertuples())
-    full = trends[trends['complete_loss_panel']]
-    leaders = full.sort_values('nominal_loss_cagr_percent', ascending=False).head(5)
-    growth_text = '\n'.join(f'- **{r.category}:** nominal loss CAGR {r.nominal_loss_cagr_percent:.1f}%.'
-                             for r in leaders.itertuples() if pd.notna(r.nominal_loss_cagr_percent))
-    profile_table = '\n'.join(f'| {r.cluster} | {r.categories} | {r.median_count:,.1f} | '
-                              f'${r.median_loss_per_count_usd:,.2f} | {r.volume_profile} volume / '
-                              f'{r.severity_profile} severity | {r.category_examples} |'
-                              for r in profiles.itertuples())
+        lines = []
+        for row in frame.itertuples():
+            lines.append(
+                f"| {row.category} | {number(row.reported_count)} | "
+                f"{number(row.reported_loss_usd, True)} | "
+                f"{number(row.loss_per_reported_count_usd, True)} |"
+            )
+        return "\n".join(lines)
+
+    full = trends[trends["complete_loss_panel"]]
+    leaders = full.sort_values("nominal_loss_cagr_percent", ascending=False).head(5)
+    growth_lines = []
+    for row in leaders.itertuples():
+        if pd.notna(row.nominal_loss_cagr_percent):
+            growth_lines.append(f"- **{row.category}:** nominal loss CAGR {row.nominal_loss_cagr_percent:.1f}%.")
+    growth_text = "\n".join(growth_lines)
+
+    profile_lines = []
+    for row in profiles.itertuples():
+        profile_lines.append(
+            f"| {row.cluster} | {row.categories} | {row.median_count:,.1f} | "
+            f"${row.median_loss_per_count_usd:,.2f} | {row.volume_profile} volume / "
+            f"{row.severity_profile} severity | {row.category_examples} |"
+        )
+    profile_table = "\n".join(profile_lines)
     warnings = []
     if sensitivity['selected_min_cluster_size'] < 2:
         warnings.append('The highest-scoring k produces a singleton in at least one seed. Inspect this before treating the grouping as meaningful.')
@@ -238,6 +402,13 @@ def write_report(folder, data, latest, trends, profiles, sensitivity, source_met
         warnings.append('Silhouette separation is weak under a common heuristic; do not force a story from the clusters.')
     if sensitivity['raw_vs_log_adjusted_rand_index'] < .5:
         warnings.append('Cluster assignments change materially without the log transform. Feature choices matter.')
+    warning_lines = []
+    for warning in warnings:
+        warning_lines.append("- " + warning)
+    if not warning_lines:
+        warning_lines.append("- No configured diagnostic warning triggered; human interpretation is still required.")
+    warning_text = "\n".join(warning_lines)
+
     report = f'''# IC3: reported crime frequency, financial severity, and category profiles
 
 ## Scope and provenance
@@ -326,7 +497,7 @@ worth testing. For high-financial-severity profiles, independent checks and dual
 authorization for high-value transfers may be priorities. These are proposals,
 not measured effects. Low monetary profiles can still involve severe nonfinancial harm.
 
-{chr(10).join('- ' + w for w in warnings) or '- No configured diagnostic warning triggered; human interpretation is still required.'}
+{warning_text}
 
 ![Silhouette scores](06_silhouette.png)
 ![Cluster profiles](07_clusters.png)
@@ -402,56 +573,92 @@ IC3 annual report pages and notes before using these findings for a grade.
     (folder / 'ANALYSIS.md').write_text(report, encoding='utf-8')
 
 
+def save_audit_tables(data, trends, folder):
+    trends.to_csv(folder / "panel_audit.csv", index=False)
+    rows = []
+    for year, group in data.groupby("year"):
+        units = sorted(set(group["count_unit"].dropna().astype(str)))
+        rows.append({
+            "year": year,
+            "category_rows": len(group),
+            "rows_with_count": int(group["reported_count"].notna().sum()),
+            "rows_with_loss": int(group["reported_loss_usd"].notna().sum()),
+            "count_units": " | ".join(units),
+        })
+    pd.DataFrame(rows).to_csv(folder / "source_year_audit.csv", index=False)
+
+
+def save_results(data, trends, latest, clustered, scores, profiles, method, folder):
+    # These are the same tables used by the graphs and report.
+    data.to_csv(folder / "metrics.csv", index=False)
+    trends.to_csv(folder / "category_trends.csv", index=False)
+    latest.nlargest(10, "reported_loss_usd").to_csv(folder / "highest_10_reported_losses.csv", index=False)
+    latest.nsmallest(10, "reported_loss_usd").to_csv(folder / "lowest_10_reported_losses.csv", index=False)
+    latest.nlargest(10, "loss_per_reported_count_usd").to_csv(folder / "highest_10_loss_per_count.csv", index=False)
+    clustered.to_csv(folder / "cluster_assignments.csv", index=False)
+    scores.to_csv(folder / "silhouette_scores.csv", index=False)
+    profiles.to_csv(folder / "cluster_profiles.csv", index=False)
+
+    excluded = latest[~latest["category"].isin(clustered["category"])]
+    excluded.to_csv(folder / "excluded_from_clustering.csv", index=False)
+    (folder / "method.json").write_text(json.dumps(method, indent=2) + "\n")
+
+
 def main():
-    folder = ROOT / 'ic3_results' / datetime.now().strftime('%Y-%m-%d_%H%M%S')
+    folder = ROOT / "ic3_results" / datetime.now().strftime("%Y-%m-%d_%H%M%S")
     folder.mkdir(parents=True, exist_ok=False)
-    print('IC3 research: five complete years, category rankings, trends, k-means, and graphs.')
-    print('No API key. Source tables are validated before analysis.')
+
     try:
-        data, method = load(ROOT / 'ic3' / 'input')
-        data.to_csv(folder / 'normalized_data.csv', index=False)
+        # 1. Read the five reports and check the source data.
+        print("Step 1 of 6: Read and check the IC3 data.")
+        data, source_method = load(ROOT / "ic3" / "input")
+        data.to_csv(folder / "normalized_data.csv", index=False)
+
+        # 2. Calculate yearly changes, loss per count, and five-year growth.
+        print("Step 2 of 6: Calculate trends and check which years are comparable.")
         data = add_metrics(data)
         trends = category_trends(data)
-        trends.to_csv(folder / 'panel_audit.csv', index=False)
-        source_audit = []
-        for year, group in data.groupby('year'):
-            source_audit.append({'year': year, 'category_rows': len(group),
-                                 'rows_with_count': int(group['reported_count'].notna().sum()),
-                                 'rows_with_loss': int(group['reported_loss_usd'].notna().sum()),
-                                 'count_units': ' | '.join(sorted(set(group['count_unit'].dropna().astype(str))))})
-        pd.DataFrame(source_audit).to_csv(folder / 'source_year_audit.csv', index=False)
-        print('Complete five-year loss series:', int(trends['complete_loss_panel'].sum()))
-        print('Comparable five-year count series:', int((trends['complete_count_panel'] & trends['consistent_count_unit']).sum()))
-        latest = data[data['year'] == YEARS[-1]].copy()
-        if latest['reported_loss_usd'].notna().sum() < 20:
-            raise ValueError('Need at least 20 observed loss categories for distinct top/bottom 10 rankings')
-        clustered, scores, profiles, sensitivity = cluster_categories(latest)
-        data.to_csv(folder / 'metrics.csv', index=False)
-        trends.to_csv(folder / 'category_trends.csv', index=False)
-        latest.nlargest(10, 'reported_loss_usd').to_csv(folder / 'highest_10_reported_losses.csv', index=False)
-        latest.nsmallest(10, 'reported_loss_usd').to_csv(folder / 'lowest_10_reported_losses.csv', index=False)
-        latest.nlargest(10, 'loss_per_reported_count_usd').to_csv(folder / 'highest_10_loss_per_count.csv', index=False)
-        clustered.to_csv(folder / 'cluster_assignments.csv', index=False)
-        scores.to_csv(folder / 'silhouette_scores.csv', index=False)
-        profiles.to_csv(folder / 'cluster_profiles.csv', index=False)
-        latest[~latest['category'].isin(clustered['category'])].to_csv(folder / 'excluded_from_clustering.csv', index=False)
-        (folder / 'method.json').write_text(json.dumps(sensitivity, indent=2) + '\n')
-        plot_outputs(data, latest, clustered, scores, folder, sensitivity['selected_k'])
-        write_report(folder, data, latest, trends, profiles, sensitivity, method)
-        print('Best tested k:', sensitivity['selected_k'])
-        print('Read:', folder / 'ANALYSIS.md')
+        save_audit_tables(data, trends, folder)
+        print("Complete five-year loss series:", int(trends["complete_loss_panel"].sum()))
+
+        # 3. Select the latest year for rankings and clustering.
+        print("Step 3 of 6: Compare the latest year's crime categories.")
+        latest = data[data["year"] == YEARS[-1]].copy()
+        if latest["reported_loss_usd"].notna().sum() < 20:
+            raise ValueError("Need at least 20 observed loss categories for distinct top/bottom 10 rankings")
+
+        # 4. Test several k values and select the highest mean silhouette.
+        print("Step 4 of 6: Test k-means and compare silhouette scores.")
+        clustered, scores, profiles, method = cluster_categories(latest)
+        print(scores[["k", "mean_silhouette"]].to_string(index=False))
+        print("Best tested k:", method["selected_k"])
+
+        # 5. Save the calculation tables and draw the graphs.
+        print("Step 5 of 6: Save tables and draw graphs.")
+        save_results(data, trends, latest, clustered, scores, profiles, method, folder)
+        plot_outputs(data, latest, clustered, scores, folder, method["selected_k"])
+
+        # 6. Explain the results and their limitations.
+        print("Step 6 of 6: Write the analysis report.")
+        write_report(folder, data, latest, trends, profiles, method, source_method)
+        print("Read:", folder / "ANALYSIS.md")
         return 0
+
     except Exception as error:
-        (folder / 'RUN_STATUS.md').write_text('# Analysis not completed\n\n'
-            f'{type(error).__name__}: {error}\n\n'
-            'No completed research findings or best-k conclusion are available. Do not '
-            'interpret partial output as zero crime or complete data. Enable www.ic3.gov '
-            'and ic3.gov if network policy blocks access. Report layout/definition errors '
-            'require checking the source tables, not bypassing validation.\n', encoding='utf-8')
-        print('Analysis stopped:', error)
-        print('Status:', folder / 'RUN_STATUS.md')
+        message = (
+            "# Analysis not completed\n\n"
+            + type(error).__name__ + ": " + str(error) + "\n\n"
+            + "No completed research findings or best-k conclusion are available. "
+            + "Do not interpret partial output as zero crime or complete data. "
+            + "If network access is blocked, enable www.ic3.gov and ic3.gov. "
+            + "If data checks fail, review normalized_data.csv, panel_audit.csv, "
+            + "and the original report tables. Missing values are not filled in.\n"
+        )
+        (folder / "RUN_STATUS.md").write_text(message, encoding="utf-8")
+        print("Analysis stopped:", error)
+        print("Status:", folder / "RUN_STATUS.md")
         return 1
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

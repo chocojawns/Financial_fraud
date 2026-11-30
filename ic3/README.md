@@ -2,6 +2,9 @@
 
 A separate program from the EDGAR scanner. Run one file; no arguments or API key.
 
+[Read the six-step program walkthrough](WALKTHROUGH.md). The terminal displays
+each step and the k/silhouette comparison so you can follow the decision process.
+
 ## Start on Debian
 
 From the repository folder:
