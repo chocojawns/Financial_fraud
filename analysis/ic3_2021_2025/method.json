@@ -1,0 +1,21 @@
+{
+  "selected_k": 3,
+  "tested_k_min": 2,
+  "tested_k_max": 8,
+  "selected_mean_silhouette": 0.4564050817927242,
+  "selected_min_cluster_size": 6,
+  "raw_vs_log_adjusted_rand_index": -0.03350739773716275,
+  "features": [
+    "log1p(reported_count)",
+    "log1p(reported_loss_usd / reported_count)"
+  ],
+  "scaling": "StandardScaler on log1p features",
+  "seeds": [
+    11,
+    23,
+    42,
+    67,
+    101
+  ],
+  "note": "Highest mean silhouette among tested k; exploratory, not proof of natural crime groups."
+}

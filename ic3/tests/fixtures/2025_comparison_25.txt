@@ -1,0 +1,37 @@
+25                                                                      202 5 IC3 ANNUAL REPORT
+
+ IC3 Complaints in 2025
+
+Three Year Complaint Count Comparison
+
+
+ By Complaint Count
+ Crime Type                                             2025                2024               2023
+ Advanced Fee                                           7,762              7,097              8,045
+ BEC                                                  24,768              21,442             21,489
+ Botnet                                                   715                587                540
+ Charity                                                  662                    *                 *
+ Confidence/Romance                                   23,159              17,910             17,823
+ Credit Card/Check Fraud                              18,774              12,876             13,718
+ Crimes Against Children                                     *             4,472              2,361
+ Data Breach                                            3,963              3,204              3,727
+ Employment                                           24,688              20,044             15,443
+ Extortion                                            89,129              86,415             48,223
+ Government Impersonation                             32,424              17,367             14,190
+ Harassment/Stalking                                  21,557              11,672              9,587
+ Identity Theft                                       31,675              21,403             19,778
+ Investment                                           72,984              47,919             39,570
+ IPR/Copyright and Counterfeit                          2,386              1,583              1,498
+ Lottery/Sweepstakes/Inheritance                        5,623              3,690              4,168
+ Malware                                                  893                441                659
+ Non-Payment/Non-Delivery                             56,478              49,572             50,523
+ Other                                                20,031              12,318              8,808
+ Overpayment                                            2,194              2,705              4,144
+ Personal Data Breach                                 67,456              64,882             55,851
+ Phishing/Spoofing                                   191,561             193,407           298,878
+ Ransomware                                             3,611              3,156              2,825
+ Real Estate                                          12,368               9,359              9,521
+ SIM Swap                                                 971                982              1,075
+ Tech/Customer Support                                47,794              36,002             37,560
+ Threats of Violence                                    4,826              1,360              1,697
+* Crime Type or Descriptor was not captured in these years.

@@ -1,0 +1,47 @@
+10                                                                FEDERAL BUREAU OF INVESTIGATION
+
+202    4 CRIME TYPES continued
+
+ BY COMPLAINT LOSS
+
+ Crime Type                           Loss                     Crime Type                       Loss
+
+ Investment                            $6,570,639,864          Extortion                         $143,185,736
+ Business Email Compromise             $2,770,151,146          Lottery/Sweepstakes/              $102,212,250
+                                                               Inheritance
+ Tech Support                          $1,464,755,976          Advanced Fee                      $102,074,512
+
+ Personal Data Breach                  $1,453,296,303          Phishing/Spoofing                   $70,013,036
+
+ Non-Payment/Non-Delivery                $785,436,888          SIM Swap                            $25,983,946
+
+ Confidence/Romance                      $672,009,052          Overpayment                         $21,452,521
+
+ Government Impersonation                $405,624,084          Ransomware *                        $12,473,156
+
+ Data Breach                             $364,855,818          Harassment/Stalking                 $10,611,223
+
+ Other                                   $280,278,325          Botnet                               $8,860,202
+ Employment                              $264,223,271          IPR/Copyright and                    $8,715,512
+                                                               Counterfeit
+ Credit Card/Check Fraud                 $199,889,841          Threats of Violence                  $1,842,186
+
+ Identity Theft                          $174,354,745          Malware                              $1,365,945
+
+ Real Estate                             $173,586,820          Crimes Against Children                $519,424
+
+   Descriptor**
+ Cryptocurrency                        $9,322,335,911
+
+
+ * Regarding ransomware adjusted losses, this number does not include estimates of lost business, time, wages, files,
+ or equipment, or any third-party remediation services acquired by an entity. In some cases, entities do not report any
+ loss amount to FBI, thereby creating an artificially low overall ransomware loss rate. Lastly, the number only
+ represents what entities report to FBI via IC3 and does not account for the entity directly reporting to FBI field
+ offices/agents.
+
+ ** This descriptor relates to the medium or tool used to facilitate the crime and is used by IC3 for tracking purposes
+ only. It is available as a descriptor only after a crime type has been selected.
+
+ Please see Appendix C for more information regarding IC3 data.
+

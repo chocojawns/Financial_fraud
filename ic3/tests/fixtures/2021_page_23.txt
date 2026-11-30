@@ -1,0 +1,40 @@
+2021 INTERNET CRIME REPORT                                                                                                               23
+
+2021 Crime Types                           continued
+
+ By Victim Loss
+
+ Crime  Type                                       Loss                Crime Type                                              Loss
+ BEC/EAC                                   $2,395,953,296              Lottery/Sweepstakes/Inheritance                    $71,289,089
+ Investment                                $1,455,943,193              Extortion                                          $60,577,741
+ Confidence Fraud/Romance                     $956,039,740             Ransomware                                       *$49,207,908
+
+ Personal Data Breach                         $517,021,289             Employment                                         $47,231,023
+ Real Estate/Rental                           $350,328,166             Phishing/Vishing/Smishing/Pharming                 $44,213,707
+ Tech Support                                 $347,657,432             Overpayment                                        $33,407,671
+ Non   -Payment/Non        -Delivery          $337,493,071             Computer Intrusion                                 $19,603,037
+ Identity Theft                               $278,267,918             IPR/Copyright/Counterfeit                          $16,365,011
+ Credit Card Fraud                            $172,998,385             Health Care Related                                  $7,042,942
+ Corporate Data Breach                        $151,568,225             Malware/Scareware/Virus                              $5,596,889
+ Government Impersonation                     $142,643,253             Terrorism/Threats of Violence                        $4,390,720
+ Advanced Fee                                   $98,694,137            Gambling                                             $1,940,237
+ Civil Matter                                   $85,049,939            Re-shipping                                            $631,466
+ Spoofing                                       $82,169,806            Denial of Service/TDos                                 $217,981
+ Other                                          $75,837,524            Crimes Against Children                                $198,950
+
+   Descriptors**
+ Social Media                                 $235,279,057             Virtual Currency                               $1,602,647,341
+
+ *  Regarding ransomware adjusted losses, this number does not include estimates of lost business, time, wages, files, or
+ equipment, or any third-party remediation services acquired by a victim. In some cases, victims do not report any loss amount
+ to the FBI, thereby creating an artificially low overall ransomware loss rate. Lastly, the number only represents what victims
+ report to the FBI via the IC3 and does not ac   count for victim direct reporting to FBI field offices/agents.
+
+
+ **These descriptors relate to the medium or tool used to facilitate the crime and are used by the IC3 for tracking purposes o         nly.
+ They are available only after another crime type has been se      lected. Please see Appendix B for more information regarding IC3
+ data.
+
+
+
+

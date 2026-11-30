@@ -1,0 +1,45 @@
+2023 INTERNET CRIME REPORT                                                                                                        21
+
+2023 CRIME                  TYPES continued
+
+ By Complaint Loss
+ Crime Type                                           Loss               Crime Type                                      Loss
+ Investment                                   $4,570,275,683             Extortion                                  $74,821,83    5
+ BEC                                          $2,946,830,270             Employment                                 $70,234,   079
+
+ Tech Support                                    $924,512,65    8        Ransomware       *                         $59,641,38    4
+ Personal Data Breach                            $744,219,879            SIM Swap                                   $48,798,10    3
+ Confidence/Romance                              $652,544,80    5        Overpayment                                $27,955,195
+ Data Breach                                     $534,397,222            Botnet                                     $22,422,708
+ Government Impersonation                        $394,050,51    8        Phishing/Spoofing                          $18,728,5   50
+ Non-payment/Non-Delivery                        $309,648,416            Threats of Violence                        $13,531,178
+ Other                                           $240,053,059            Harassment/Stalking                         $9,677,332
+ Credit Card/Check Fraud                         $173,627,614            IPR/Copyright and Counterfeit               $7,555,329
+ Real Estate                                     $145,243,348            Crimes Against Children                     $2,031,485
+ Advanced Fee                                    $134,516,577            Malware                                     $1,213,317
+ Identity Theft                                  $126,203,809
+ Lottery/Sweepstakes/Inheritance                  $94,502,836
+
+   Descriptors**
+ Cryptocurrency                               $3,809,090,856             Cryptocurrency Wallet                  $1,778,399,729
+
+ *Regarding ransomware adjusted losses, this number does not include estimates of lost business, time, wages,
+ files, or equipment, or any third-party remediation services acquired by an entity. In some cases, entities do not
+ report any loss amount to the FBI, thereby creating an artificially low overall ransomware loss rate. Lastly, the
+ number only represents what entities report to the FBI via the IC3 and does not account for the entity direct
+ reporting to FBI field offices/agents.
+
+ **These descriptors relate to the medium or tool used to facilitate the crime and are used by the IC3 for tracking
+ purposes only. They are available only after another crime type has been selected. Please see Appendix B for more
+ information regarding IC3 data.
+
+
+
+
+
+
+
+
+
+
+

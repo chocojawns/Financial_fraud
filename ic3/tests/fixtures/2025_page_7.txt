@@ -1,0 +1,42 @@
+7                                                                         202 5 IC3 ANNUAL REPORT
+
+2025 Crime Types
+
+
+ By Complaint Count
+
+        Crime Type               Complaints                     Crime Type               Complaints
+ Phishing/Spoofing                      191,561         Credit Card/Check Fraud                 18,774
+
+ Extortion                               89,129         Real Estate                             12,368
+
+ Investment                              72,984         Advanced Fee                             7,762
+
+ Personal Data Breach                    67,456         Lottery/Sweepstakes/                     5,623
+                                                        Inheritance
+ Non-Payment/                            56,478         Threats of Violence                      4,826
+ Non-Delivery
+ Tech/Customer                           47,794         Data Breach                              3,963
+ Support
+ Government                              32,424         Ransomware                               3,611
+ Impersonation
+ Identity Theft                          31,675         IPR/Copyright and                        2,386
+                                                        Counterfeit
+ Business Email                          24,768         Overpayment                              2,194
+ Compromise
+ Employment                              24,688         SIM Swap                                    971
+
+ Confidence/Romance                      23,159         Malware                                     893
+
+ Harassment/Stalking                     21,557         Botnet                                      715
+
+ Other                                   20,031         Charity                                     662
+
+ Descriptors
+ Cryptocurrency                         181,565
+
+ AI Related                              22,364
+ Crimes Against                           7,239
+ Children
+
+Please see Appendix B and C for additional information related to IC3 complaint data, crime types, and descriptors.

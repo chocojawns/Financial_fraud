@@ -1,0 +1,45 @@
+20                                                                           FEDERAL BUREAU OF INVESTIGATION
+
+2023 CRIME TYPES
+
+ By Complaint Count
+ Crime Type                                        Complaints               Crime Type                                    Complaints
+ Phishing/Spoofing                                    298,878               Other                                               8,808
+ Personal Data Breach                                  55,851               Advanced Fee                                        8,045
+ Non-payment/Non          -Delivery                    50,523               Lottery/Sweepstakes/Inheritance                     4,168
+ Extortion                                             48,223               Overpayment                                         4,144
+ Investment                                            39,570               Data Breach                                         3,727
+ Tech   Support                                        37,560               Ransomware                                          2,825
+ BEC                                                   21,489               Crimes Against Children                             2,361
+ Identity Theft                                        19,778               Threats of Violence                                 1,697
+ Confidence/Romance                                    17,823               IPR/Copyright and Counterfeit                       1,498
+ Employment                                            15,443               SIM Swap                                            1,075
+ Government       Impersonation                        14,190               Malware                                               659
+ Credit Card/Check Fraud                               13,718               Botnet                                                540
+ Harassment/Stalking                                     9,587
+ Real Estate                                             9,521
+
+ Descriptors  *
+ Cryptocurrency                                        43,653               Cryptocurrency Wallet                             25,815
+
+*These descriptors relate to the medium or           tool used to facilitate the crime and are used by the IC3 for tracking
+purposes only. They are available as descriptors only after another crime type has been selected. Please see Appendix
+B for more information regarding IC3 data.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

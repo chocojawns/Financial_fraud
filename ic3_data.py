@@ -13,9 +13,10 @@ YEARS = (2021, 2022, 2023, 2024, 2025)
 REPORTS = {year: f'https://www.ic3.gov/AnnualReport/Reports/{year}_IC3Report.pdf' for year in YEARS}
 # Only spelling/format aliases. Changed substantive definitions are not merged.
 ALIASES = {'businessemailcompromisebec': 'Business Email Compromise',
-           'businessemailcompromise': 'Business Email Compromise'}
-PAIR = re.compile(r"([A-Za-z][A-Za-z /&'’(),.\-]*?)\s+(\$?\s*\d[\d,]*)(?=\s+[A-Za-z]|$)")
-REQUIRED = {'year', 'category', 'source_category', 'reported_count', 'count_unit', 'reported_loss_usd',
+           'businessemailcompromise': 'Business Email Compromise',
+           'bec': 'Business Email Compromise',
+           'iprcopyrightcounterfeit': 'Ipr/Copyright And Counterfeit'}
+REQUIRED = {'year', 'category', 'record_type', 'source_category', 'reported_count', 'count_unit', 'reported_loss_usd',
             'count_page', 'loss_page', 'count_evidence', 'loss_evidence', 'source_url', 'source_sha256'}
 
 # These fragments were observed in the uploaded real run. Reject them; do not
@@ -26,65 +27,105 @@ INCOMPLETE_LABELS = {'Ic', 'Internet Crime Report', 'Business Email', 'Tech/Cust
 
 def category_name(label):
     label = re.sub(r'\s+', ' ', label.replace('*', '')).strip(' -:')
-    label = re.sub(r'\s*([/&])\s*', r'\1', label)
+    label = re.sub(r'\s*([/&-])\s*', r'\1', label)
     key = re.sub('[^a-z0-9]', '', label.lower())
     # Reports change typography (e.g. INVESTMENT vs Investment). Preserve the
     # original in source_category, but do not treat capitalization as a new crime.
     return ALIASES.get(key, label.title())
 
 
-def parse_pages(pages, year, url, checksum):
-    counts, losses = {}, {}
-    raw_names = {}
-    for page_no, text in enumerate(pages, 1):
-        compact = re.sub(r'\s+', ' ', text)
-        # A contents page lists these same table titles and page numbers. Those
-        # page references are not observations and must never enter either table.
-        leaders = re.findall(r'\.{3,}\s*\d+', text)
-        if (re.search(r'^\s*(?:table\s+of\s+)?contents\b', text, re.I | re.M)
-                or len(leaders) >= 2):
+def table_column(lines):
+    """Read one column, joining label wraps before or after its number."""
+    records = []
+    pending = []
+    for line in lines:
+        line = line.strip().replace('*', '')
+        if not line:
             continue
+        match = re.fullmatch(r'(.*?)\s*(\$?[\d][\d, ]*)', line)
+        if match:
+            label, number = match.groups()
+            label = ' '.join(pending + [label]).strip()
+            if not label:
+                raise ValueError('Number without a category label: ' + line)
+            records.append([label, int(re.sub(r'[$,\s]', '', number)),
+                            ' | '.join(pending + [line])])
+            pending = []
+        elif line.endswith('/'):
+            # A label can wrap before its value (2025 Non-Payment/Non-Delivery).
+            pending.append(line)
+        elif records:
+            # The next row has a number; a numberless line continues this label.
+            records[-1][0] += ' ' + line
+            records[-1][2] += ' | ' + line
+        else:
+            pending.append(line)
+    if pending:
+        raise ValueError('Unpaired category label: ' + ' '.join(pending))
+    return records
+
+
+def parse_pages(pages, year, url, checksum):
+    counts, losses, raw_names = {}, {}, {}
+    for page_no, text in enumerate(pages, 1):
+        # Some PDFs insert a space inside the year, e.g. '202 4'.
+        year_pattern = r'\s*'.join(str(year))
+        text = re.sub(year_pattern + r'(?=\s+Crime Types)', str(year), text, flags=re.I)
+        compact = re.sub(r'\s+', ' ', text)
         if not re.search(rf'\b{year}\s+Crime\s+Types?\b', compact, re.I):
             continue
-        if re.search(r'crime types?.{0,35}(?:comparison|three.year)', compact, re.I):
+        if re.search(r'contents|\.{3,}|comparison', compact, re.I):
             continue
-        victim = bool(re.search(r'victim\s+count', compact, re.I))
-        complaint = bool(re.search(r'(?:complaint\s+count|number\s+of\s+complaints)', compact, re.I))
-        unit = 'reported_victims' if victim else 'reported_complaints' if complaint else None
-        loss_page = bool(re.search(r'by\s+loss|loss\s+amount', compact, re.I))
-        for line in text.splitlines():
-            line = re.sub(r'\s+', ' ', line.replace('*', '')).strip()
-            if re.search(r'\.{3,}', line):
+        lines = text.splitlines()
+        headers = [(n, list(re.finditer(r'Crime\s+Type\b', line, re.I)))
+                   for n, line in enumerate(lines)]
+        headers = [(n, matches) for n, matches in headers if len(matches) == 2]
+        if len(headers) != 1:
+            raise ValueError(f'{year}: expected one two-column table header on page {page_no}')
+        header_no, matches = headers[0]
+        # Centered header text is not the column boundary. Locate actual rows.
+        right_starts = []
+        for line in lines[header_no + 1:]:
+            match = re.search(r'\d\s{2,}([A-Za-z])', line)
+            if match:
+                right_starts.append(match.start(1))
+        if not right_starts:
+            raise ValueError(f'{year}: cannot locate right table column on page {page_no}')
+        boundary = min(right_starts)
+        money = bool(re.search(r'By\s+(?:Victim|Complaint)\s+Loss', compact, re.I))
+        unit = 'reported_victims' if re.search(r'By\s+Victim\s+Count', compact, re.I) else 'reported_complaints'
+        sections = {'crime_type': [], 'descriptor': []}
+        section = 'crime_type'
+        for line in lines[header_no + 1:]:
+            if re.match(r'\s*Descriptors?\b', line, re.I):
+                section = 'descriptor'
                 continue
-            if re.search(r'internet crime complaint center|internet crime report|federal bureau|annual report|www\.|https?:|ic3\.gov', line, re.I):
-                continue
-            for match in PAIR.finditer(line):
-                raw, value = match.groups()
-                name = category_name(raw)
-                if not name or name.lower() in {'total', 'totals', 'year', 'page'}:
-                    continue
-                number = int(value.replace('$', '').replace(',', '').replace(' ', ''))
-                money = '$' in value or (loss_page and not unit)
-                if not money and not unit:
-                    continue
-                target = losses if money else counts
-                record = (number, page_no, line, None if money else unit)
-                if name in target and target[name][0] != number:
-                    raise ValueError(f'{year}: conflicting table entries for {name}; review PDF page {page_no}')
-                target[name] = record
-                raw_names.setdefault(name, raw.strip())
+            if re.match(r'\s*(?:\*|Please see|These descriptors)', line, re.I):
+                break
+            sections[section].append(line)
+        for kind, body in sections.items():
+            for start, end in [(0, boundary), (boundary, None)]:
+                for raw, value, evidence in table_column([line[start:end] for line in body]):
+                    name = category_name(raw)
+                    key = (kind, name)
+                    target = losses if money else counts
+                    if key in target and target[key][0] != value:
+                        raise ValueError(f'{year}: conflicting table entries for {name}; review PDF page {page_no}')
+                    target[key] = (value, page_no, evidence, unit)
+                    raw_names.setdefault(key, raw)
     shared = set(counts) & set(losses)
-    if len(shared) < 10:
-        raise ValueError(f'{year}: only {len(shared)} paired crime-category rows extracted. '
-                         'The PDF layout needs review; analysis stopped rather than guessing.')
+    if len(shared) < 20 or set(counts) != set(losses):
+        missing = sorted(set(counts) ^ set(losses))
+        raise ValueError(f'{year}: incomplete count/loss pairing ({len(shared)} pairs); review {missing}')
     rows = []
-    for name in sorted(set(counts) | set(losses)):
-        count, loss = counts.get(name), losses.get(name)
-        rows.append({'year': year, 'category': name, 'source_category': raw_names[name],
-                     'reported_count': count[0] if count else None, 'count_unit': count[3] if count else '',
-                     'reported_loss_usd': loss[0] if loss else None,
-                     'count_page': count[1] if count else None, 'loss_page': loss[1] if loss else None,
-                     'count_evidence': count[2] if count else '', 'loss_evidence': loss[2] if loss else '',
+    for key in sorted(shared):
+        kind, name = key
+        count, loss = counts[key], losses[key]
+        rows.append({'year': year, 'category': name, 'record_type': kind,
+                     'source_category': raw_names[key],
+                     'reported_count': count[0], 'count_unit': count[3],
+                     'reported_loss_usd': loss[0], 'count_page': count[1], 'loss_page': loss[1],
+                     'count_evidence': count[2], 'loss_evidence': loss[2],
                      'source_url': url, 'source_sha256': checksum})
     return rows
 
@@ -108,6 +149,8 @@ def validate(frame):
     if not REQUIRED <= set(frame):
         raise ValueError('Input is missing required provenance/numeric columns: ' + ', '.join(sorted(REQUIRED - set(frame))))
     frame = frame.copy()
+    if not frame['record_type'].isin(['crime_type', 'descriptor']).all():
+        raise ValueError('Each row must distinguish crime_type from overlapping descriptor')
     frame['category'] = frame['category'].map(category_name)
     broken = frame['category'].isin(INCOMPLETE_LABELS)
     broken |= frame['category'].str.endswith(('/', ' And'))

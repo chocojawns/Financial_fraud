@@ -1,0 +1,44 @@
+8                                                           FEDERAL BUREAU OF INVESTIGATION
+
+2025 Crime Types, continued
+
+
+ By Complaint Loss
+
+        Crime Type                   Loss                    Crime Type                   Loss
+ Investment                    $8,648,617,756         Lottery/Sweepstakes/            $194,147,851
+                                                      Inheritance
+ Business Email                $3,046,598,558         Identity Theft                  $185,832,657
+ Compromise
+ Tech/Customer                 $2,134,675,818         Advanced Fee                    $155,910,852
+ Support
+ Personal Data Breach          $1,314,923,988         Extortion                       $122,499,133
+
+ Confidence/Romance              $929,287,469         Ransomware                       $32,320,105
+
+ Government                      $797,943,193         Harassment/Stalking              $27,707,167
+ Impersonation
+ Other                           $512,146,819         IPR/Copyright and                $26,667,006
+                                                      Counterfeit
+ Non-Payment/
+ Non-Delivery                    $503,373,587         Overpayment                      $22,898,075
+
+ Data Breach                     $435,240,992         Malware                          $19,370,572
+
+ Employment                      $362,934,762         SIM Swap                         $17,366,758
+
+ Credit Card/Check               $282,670,235         Botnet                           $13,859,049
+ Fraud
+ Real Estate                     $275,110,419         Threats of Violence                $9,509,532
+
+ Phishing/Spoofing               $215,843,126         Charity                            $7,907,609
+
+ Descriptors
+ Cryptocurrency                $11,366,669,732
+
+ AI Related                       $893,346,472
+ Crimes Against                      $6,694,350
+ Children
+
+
+ Please see Appendix B and C for additional information related to IC3 complaint data, crime types, and descriptors.

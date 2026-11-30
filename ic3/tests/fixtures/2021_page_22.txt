@@ -1,0 +1,35 @@
+22                                                                          FEDERAL BUREAU OF INVESTIGATION
+
+2021 CRIME TYPES
+
+ By Victim Count
+
+ Crime Type                                           Victims                Crime Type                                     Victims
+ Phishing/Vishing/Smishing/Pharming                                          Government Impersonation                       11,335
+                                                      323,972
+ Non  -Payment/Non       -Delivery                     82,478                Advanced Fee                                   11,034
+ Personal Data Breach                                  51,829                Overpayment                                      6,108
+ Identity Theft                                        51,629                Lottery/Sweepstakes/Inheritance                  5,991
+ Extortion                                             39,360                IPR/Copyright and Counterfeit                    4,270
+ Confidence Fraud/Romance                              24,299                Ransomware                                       3,729
+ Tech Support                                          23,903                Crimes Against Children                          2,167
+ Investment                                            20,561                Corporate Data Breach                            1,287
+ BEC/EAC                                               19,954                Civil Matter                                     1,118
+ Spoofing                                              18,522                Denial of Service/TDoS                           1,104
+ Credit Card Fraud                                     16,750                Computer Intrusion                                 979
+ Employment                                            15,253                Malware/Scareware/Virus                            810
+ Other                                                 12,346                Health Care Related                                578
+ Terrorism/Threats of Violence                         12,346                Re-shipping                                        516
+ Real Estate/Rental                                    11,578                Gambling                                           395
+
+
+ Descriptors*
+ Social Media                                          36,034                Virtual Currency                               34,202
+
+ *These descriptors relate to the medium or tool used to facilitate the crime and are used by the IC3 for tracking purposes
+ only. They are available as descriptors only after another crime type has been selected. Please see Appendix B for more
+ information regarding IC3 data.
+
+
+
+

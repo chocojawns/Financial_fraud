@@ -305,23 +305,27 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     ax.grid(alpha=.15)
     save(fig, '03_loss_trends')
     fig, ax = plt.subplots(figsize=(11, 6))
-    count_panel = panels.loc[panels['complete_count_panel'] & panels['consistent_count_unit'], 'category']
+    # Count headings change from victims to complaints. Plot only the latest
+    # uninterrupted unit block instead of joining unlike denominators.
     source_unit = clustered['count_unit'].iloc[0]
-    count_names = latest[latest['category'].isin(count_panel) & (latest['count_unit'] == source_unit)].nlargest(5, 'reported_count')['category'].tolist()
+    count_data = data[data['count_unit'] == source_unit]
+    count_years = sorted(count_data['year'].unique())
+    comparable = []
+    for name, group in count_data.groupby('category'):
+        if set(group['year']) == set(count_years) and group['reported_count'].notna().all():
+            comparable.append(name)
+    count_names = latest[latest['category'].isin(comparable)].nlargest(5, 'reported_count')['category'].tolist()
     for name in count_names:
-        group = data[data['category'] == name].sort_values('year')
+        group = count_data[count_data['category'] == name].sort_values('year')
         ax.plot(group['year'], group['reported_count'] / 1000, marker='o', label=name)
-    unit = clustered['count_unit'].iloc[0].replace('_', ' ')
-    ax.set_xticks(YEARS)
-    ax.set_xlabel('Report year')
+    unit = source_unit.replace('_', ' ')
+    ax.set_xticks(count_years)
+    ax.set_xlabel('Report year; earlier victim-count years excluded')
     ax.set_ylabel(f'{unit.capitalize()} (thousands)')
     ax.set_ylim(bottom=0)
-    ax.set_title('Frequency trends: complete series with consistent source count units', loc='left')
+    ax.set_title('Frequency trends within the latest consistent source count unit', loc='left')
     if count_names:
         ax.legend(fontsize=8)
-    else:
-        ax.text(.5, .5, 'No comparable five-year count series.\nSource count units or coverage changed.\nLoss trends are analyzed separately.',
-                ha='center', va='center', transform=ax.transAxes)
     ax.grid(alpha=.15)
     save(fig, '04_frequency_trends')
     values = latest.dropna(subset=['loss_per_reported_count_usd']).nlargest(10, 'loss_per_reported_count_usd')
@@ -345,14 +349,23 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     fig, ax = plt.subplots(figsize=(11, 6))
     for label, group in clustered.groupby('cluster'):
         ax.scatter(group['reported_count'], group['loss_per_reported_count_usd'], s=65, label=f'Cluster {label}')
-    for _, row in clustered.nlargest(8, 'reported_loss_usd').iterrows():
+    for _, row in clustered.nlargest(4, 'reported_loss_usd').iterrows():
         ax.annotate(row['category'], (row['reported_count'], row['loss_per_reported_count_usd']),
                     xytext=(4, 4), textcoords='offset points', fontsize=8)
     ax.set_xscale('log')
-    ax.set_yscale('symlog', linthresh=1)
+    positive_losses = clustered['loss_per_reported_count_usd'].gt(0).all()
+    if positive_losses:
+        ax.set_yscale('log')
+        ax.set_ylim(clustered['loss_per_reported_count_usd'].min() * .7,
+                    clustered['loss_per_reported_count_usd'].max() * 2.5)
+    else:
+        ax.set_yscale('symlog', linthresh=1)
+        ax.set_ylim(0, clustered['loss_per_reported_count_usd'].max() * 2.5)
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda x, pos: f'{x:,.0f}'))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda x, pos: f'${x:,.0f}'))
     ax.set_xlabel(f'{unit.capitalize()} (log scale)')
-    ax.set_ylabel('Reported USD loss per source count (symlog; linear from $0 to $1)')
+    severity_scale = 'log scale' if positive_losses else 'symlog; linear from $0 to $1'
+    ax.set_ylabel(f'Reported USD loss per source count ({severity_scale})')
     ax.set_title('Category profiles: volume versus financial severity')
     ax.legend()
     ax.grid(alpha=.15)
@@ -419,7 +432,8 @@ source-table line, and report checksum. Category names are preserved except
 explicit formatting aliases. This is **IC3 crime-category data**, not a complete
 measure of fraud, all victims, S&P 500 losses, or the criminal economy.
 
-No category totals are presented as the IC3 overall total: categories/tags may
+Technology descriptors are saved separately in `descriptors.csv` and excluded
+from crime-type rankings and k-means. No category totals are presented as the IC3 overall total: categories/tags may
 not be additive. Missing values are not zero. The program stops on missing years,
 conflicting extraction, inadequate table coverage, or incompatible clustering units.
 
@@ -612,6 +626,11 @@ def main():
         # 1. Read the five reports and check the source data.
         print("Step 1 of 6: Read and check the IC3 data.")
         data, source_method = load(ROOT / "ic3" / "input")
+        # Technology descriptors overlap crime types; never rank or cluster together.
+        if "record_type" in data:
+            descriptors = data[data["record_type"] == "descriptor"].copy()
+            descriptors.to_csv(folder / "descriptors.csv", index=False)
+            data = data[data["record_type"] == "crime_type"].copy()
         data.to_csv(folder / "normalized_data.csv", index=False)
 
         # 2. Calculate yearly changes, loss per count, and five-year growth.

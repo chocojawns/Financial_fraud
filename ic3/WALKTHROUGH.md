@@ -5,7 +5,9 @@ order and prints the same numbered steps in your terminal.
 
 1. **Read and check the data.** `load()` in `ic3_data.py` reads the five IC3
    reports. It keeps category names, counts, dollars, source pages, and evidence.
-   It checks missing values, units, duplicates, and table-of-contents mistakes.
+   It reads each column separately, joins wrapped labels, and saves overlapping
+   descriptors separately. It checks missing values, units, duplicates, and
+   table-of-contents mistakes.
 2. **Calculate measurements.** `add_metrics()` calculates loss per count and
    year-to-year changes. `category_trends()` calculates five-year growth only
    when the necessary observations are available. The audit CSVs show the gaps.

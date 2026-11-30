@@ -1,0 +1,50 @@
+9                                                                            2024 IC3 ANNUAL REPORT
+
+202    4 CRIME TYPES
+
+ BY COMPLAINT COUNT
+
+ Crime Type                        Complaints          Crime Type                            Complaints
+ Phishing/Spoofing                       193,407       Harassment/Stalking                          11,672
+
+ Extortion                                86,415       Real Estate                                    9,359
+
+ Personal Data Breach                     64,882       Advanced Fee                                   7,097
+
+ Non-Payment/                             49,572       Crimes Against Children                        4,472
+ Non-Delivery
+ Investment                               47,919       Lottery/Sweepstakes/                           3,690
+                                                       Inheritance
+ Tech Support                             36,002       Data Breach                                    3,204
+
+ Business Email                           21,442       Ransomware                                     3,156
+ Compromise
+ Identity Theft                           21,403       Overpayment                                    2,705
+
+ Employment                               20,044       IPR*/Copyright and                             1,583
+                                                       Counterfeit
+ Confidence/Romance                       17,910       Threats of Violence                            1,360
+
+ Government                               17,367       SIM Swap                                         982
+ Impersonation
+ Credit Card/Check Fraud                  12,876       Botnet                                           587
+
+ Other                                    12,318       Malware                                          441
+
+ Descriptor**
+ Cryptocurrency                          149,686
+
+
+*IPR: Intellectual Property Rights
+** This descriptor relates to the medium or tool used to facilitate the crime and used by IC3 for tracking purposes only. It
+is available as a descriptor only after a crime type has been selected.
+Please see Appendix C for more information regarding IC3 data.
+
+
+
+
+
+
+
+
+

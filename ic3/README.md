@@ -21,17 +21,23 @@ If Debian says the venv module is unavailable, install `python3-venv` with your
 system package manager first. On Windows use a Python virtual environment and
 the same requirements file and script.
 
-## Current status: uploaded run needs source-data repair
+## Current status: repaired and run on the five uploaded annual reports
 
-The Debian run completed, but review found truncated category names, separated
-count/loss records, and page footers interpreted as data. **Do not present its
-rankings or clusters as verified findings.** See the
-[actual-data audit](../analysis/ic3_debian_review/README.md).
+The parser now reads each table column separately, joins wrapped labels and
+split digits, pairs every count/loss, and separates overlapping descriptors.
+[Corrected results and graphs](../analysis/ic3_2021_2025/README.md) supersede the
+original Debian analysis. They cover 135 crime-category observations and ten
+separate descriptor observations from the 2021–2025 annual reports.
 
-Validation now rejects known malformed labels. This safeguard is not a complete
-PDF-parser fix. The original 2021–2025 reports are needed to repair extraction and
-verify category definitions before regenerating the analysis. This cloud still
-cannot retrieve IC3 reports under its current network permissions.
+The 26 latest-year categories were also checked against the independent
+three-year comparison tables in the 2025 PDF. Seventeen tests cover source
+layouts and calculation behavior. This is verification against the uploaded
+report versions; it is not an independent audit of FBI collection/reporting.
+
+Historical labels with changed scopes are not automatically joined. Earlier
+victim counts are not stitched to later complaint counts. The loss graph uses
+five-year series; the frequency graph uses the consistent 2023–2025 complaint
+series. Elder-fraud and cryptocurrency supplements are not added to main totals.
 
 ## Source data
 
@@ -48,7 +54,7 @@ The parser seeks current-year crime-type tables, pairs category counts and dolla
 losses, and retains the page, source-table line, source URL, and report checksum.
 It keeps “reported victims” and “reported complaints” distinct. Missing loss is
 missing, not zero. Conflicting entries, missing years, and unreliable extraction
-stop the analysis. Tables with fewer than ten paired categories are rejected.
+stop the analysis. Tables with fewer than twenty paired categories are rejected.
 
 A manually source-checked `ic3/input/category_data.csv` can replace automatic
 extraction. See the schema in `ic3_data.py`. Every number still requires a report

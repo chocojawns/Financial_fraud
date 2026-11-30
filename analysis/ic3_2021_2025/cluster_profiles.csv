@@ -1,0 +1,4 @@
+cluster,categories,median_count,median_loss_per_count_usd,median_total_loss_usd,volume_profile,severity_profile,category_examples
+1,6,44076.5,1672.440856405336,154165895.0,higher,lower,Extortion; Harassment/Stalking; Identity Theft; Non-Payment/Non-Delivery; Phishing/Spoofing
+2,7,971.0,11945.028700906345,19370572.0,lower,lower,Botnet; Charity; Ipr/Copyright And Counterfeit; Malware; Overpayment
+3,13,23159.0,25567.710997953174,512146819.0,higher,higher,Advanced Fee; Business Email Compromise; Confidence/Romance; Credit Card/Check Fraud; Data Breach

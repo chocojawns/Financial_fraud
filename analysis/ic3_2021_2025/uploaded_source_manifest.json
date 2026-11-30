@@ -1,0 +1,56 @@
+[
+  {
+    "file": "2023_IC3ElderFraudReport.pdf",
+    "sha256": "6c94a42fc016e7ed9e10dbc9177ab66d746451ce4db0c9e89419bc853456db1a",
+    "pages": 21,
+    "use": "supplement; not pooled into main analysis"
+  },
+  {
+    "file": "2021_IC3ElderFraudReport.pdf",
+    "sha256": "4b695dad8eef4ad89f440c31928fb8c50abcf7704d79318b7ee03a43cd506264",
+    "pages": 23,
+    "use": "supplement; not pooled into main analysis"
+  },
+  {
+    "file": "2022_IC3Report.pdf",
+    "sha256": "15e3f13fe1419e94f60a44ba018f6f02f96219a0583c724554c9e79cacef96a4",
+    "pages": 32,
+    "use": "main annual category tables"
+  },
+  {
+    "file": "2024_IC3Report.pdf",
+    "sha256": "ba494b0a1bd991c722cf65619eb518329175b898fb508e8c84fc7dd12e07cac0",
+    "pages": 47,
+    "use": "main annual category tables"
+  },
+  {
+    "file": "2023_IC3Report.pdf",
+    "sha256": "59ecd914a72db57e57838ac67224dfe43e73b24765910339d75d010b63972301",
+    "pages": 34,
+    "use": "main annual category tables"
+  },
+  {
+    "file": "2022_IC3ElderFraudReport.pdf",
+    "sha256": "bdd5f77bb0c7178a511a1e646c29dc6317a332967ca0fdb0977ca9dd5eb70860",
+    "pages": 22,
+    "use": "supplement; not pooled into main analysis"
+  },
+  {
+    "file": "2021_IC3Report.pdf",
+    "sha256": "4f88a1777463b20a299c4383cae71982a88f75719bb999b5b0ca0d1ff966c8f7",
+    "pages": 33,
+    "use": "main annual category tables"
+  },
+  {
+    "file": "2025_IC3Report.pdf",
+    "sha256": "7d1fe453237654d2edcf89b0dd6b8b4b2e633fc1d5d5cfbd7dad5f7c1604a0a2",
+    "pages": 66,
+    "use": "main annual category tables"
+  },
+  {
+    "file": "2023_IC3CryptocurrencyReport.pdf",
+    "sha256": "122094529db08781fc7d9bbe1093ddfd463bda48b767e4d9bc0fd038112fd1d1",
+    "pages": 23,
+    "use": "supplement; not pooled into main analysis"
+  }
+]

@@ -18,7 +18,7 @@ def synthetic_data():
             n = round(base_count * (1 + (i % 8) / 100) * 1.05 ** (year - YEARS[0]))
             severity = base_severity * 1.07 ** (year - YEARS[0])
             rows.append({'year': year, 'category': f'SYNTHETIC category {chr(65+i)}',
-                         'source_category': f'SYNTHETIC category {chr(65+i)}',
+                         'record_type': 'crime_type', 'source_category': f'SYNTHETIC category {chr(65+i)}',
                          'reported_count': n, 'count_unit': 'reported_victims',
                          'reported_loss_usd': round(n * severity), 'count_page': 1, 'loss_page': 1,
                          'count_evidence': 'SYNTHETIC test observation, not an IC3 finding',
@@ -28,44 +28,61 @@ def synthetic_data():
 
 
 class IC3Tests(unittest.TestCase):
-    def test_two_column_table_preserves_units_pages_and_evidence(self):
-        lines = ['2025 Crime Types', 'By Victim Count By Loss Amount']
-        for i in range(12):
-            name = f'Test Type {chr(65+i)}'
-            lines.append(f'{name} {100+i:,} {name} ${1000+i:,}')
-        rows = parse_pages(['\n'.join(lines)], 2025, 'https://example.invalid/test', 'test-sha')
-        self.assertEqual(len(rows), 12)
-        self.assertEqual(rows[0]['reported_count'], 100)
-        self.assertEqual(rows[0]['reported_loss_usd'], 1000)
-        self.assertEqual(rows[0]['count_unit'], 'reported_victims')
-        self.assertEqual(rows[0]['count_page'], 1)
+    def test_official_table_layouts_pair_every_row_and_separate_descriptors(self):
+        from ic3_data import parse_pages
+        folder = Path(__file__).parent / 'fixtures'
+        expected = {2021: (30, 2), 2022: (27, 2), 2023: (26, 2), 2024: (26, 1), 2025: (26, 3)}
+        anchors = {2021: ('Investment', 20561, 1455943193),
+                   2022: ('Tech Support', 32538, 806551993),
+                   2023: ('Extortion', 48223, 74821835),
+                   2024: ('Business Email Compromise', 21442, 2770151146),
+                   2025: ('Non-Payment/Non-Delivery', 56478, 503373587)}
+        for year in YEARS:
+            pages = [p.read_text() for p in sorted(folder.glob(f'{year}_page_*.txt'),
+                      key=lambda p: int(p.stem.split('_')[-1]))]
+            rows = parse_pages(pages, year, 'official-report-text-fixture', 'fixture')
+            self.assertEqual(sum(r['record_type'] == 'crime_type' for r in rows), expected[year][0])
+            self.assertEqual(sum(r['record_type'] == 'descriptor' for r in rows), expected[year][1])
+            name, count, loss = anchors[year]
+            row = next(r for r in rows if r['category'] == name)
+            self.assertEqual((row['reported_count'], row['reported_loss_usd']), (count, loss))
+            self.assertFalse(any(r['category'] in ('Ic', 'Internet Crime Report') for r in rows))
+
+    def test_all_latest_year_values_match_independent_three_year_tables(self):
+        import re
+        folder = Path(__file__).parent / 'fixtures'
+        pages = [p.read_text() for p in sorted(folder.glob('2025_page_*.txt'))]
+        rows = parse_pages(pages, 2025, 'url', 'hash')
+        actual = {r['category']: r for r in rows if r['record_type'] == 'crime_type'}
+        for page, field in [(25, 'reported_count'), (26, 'reported_loss_usd')]:
+            checked = set()
+            for line in (folder / f'2025_comparison_{page}.txt').read_text().splitlines():
+                match = re.match(r'^\s*([A-Za-z][A-Za-z /&-]+?)\s{2,}(\$?[\d,]+)\s+', line)
+                if match:
+                    name = category_name(match.group(1))
+                    if name in actual:
+                        value = int(match.group(2).replace('$', '').replace(',', ''))
+                        self.assertEqual(actual[name][field], value, (name, field))
+                        checked.add(name)
+            self.assertEqual(checked, set(actual))
 
     def test_bad_layout_stops_instead_of_fabricating_data(self):
         with self.assertRaises(ValueError):
             parse_pages(['2025 Crime Types No readable table'], 2025, 'url', 'hash')
 
     def test_contents_page_references_are_not_crime_observations(self):
-        contents = ('CONTENTS\n2024 Crime Types By Victim Count ........ 10\n'
-                    '2024 Crime Types By Loss Amount ........ 11\n'
-                    'OVERALL STATE STATISTICS ........................ 15\n'
-                    'OVERALL STATE STATISTICS ........................ 18')
-        table = ['2024 Crime Types', 'By Victim Count By Loss Amount']
-        for i in range(12):
-            name = f'Test Type {chr(65+i)}'
-            table.append(f'{name} {100+i:,} {name} ${1000+i:,}')
-        rows = parse_pages(['Cover', contents, '\n'.join(table)], 2024, 'url', 'hash')
-        self.assertEqual(len(rows), 12)
-        self.assertTrue(all(r['count_page'] == 3 for r in rows))
-        self.assertFalse(any('STATE STATISTICS' in r['category'] for r in rows))
+        folder = Path(__file__).parent / 'fixtures'
+        pages = [p.read_text() for p in sorted(folder.glob('2024_page_*.txt'), key=lambda p: int(p.stem.split('_')[-1]))]
+        contents = 'CONTENTS\n2024 Crime Types By Victim Count ........ 10'
+        rows = parse_pages([contents] + pages, 2024, 'url', 'hash')
+        self.assertTrue(all(r['count_page'] > 1 for r in rows))
 
     def test_real_conflicting_values_still_fail(self):
-        table = ['2024 Crime Types', 'By Victim Count By Loss Amount']
-        for i in range(12):
-            name = f'Test Type {chr(65+i)}'
-            table.append(f'{name} {100+i:,} {name} ${1000+i:,}')
-        conflicting = '\n'.join(table).replace('Test Type A 100 ', 'Test Type A 999 ')
+        folder = Path(__file__).parent / 'fixtures'
+        pages = [p.read_text() for p in sorted(folder.glob('2024_page_*.txt'), key=lambda p: int(p.stem.split('_')[-1]))]
+        conflict = pages[-1].replace('$6,570,639,864', '$6,570,639,865')
         with self.assertRaisesRegex(ValueError, 'conflicting table entries'):
-            parse_pages(['\n'.join(table), conflicting], 2024, 'url', 'hash')
+            parse_pages(pages + [conflict], 2024, 'url', 'hash')
 
     def test_validation_rejects_duplicates_missing_years_and_nonfinite(self):
         data = synthetic_data()

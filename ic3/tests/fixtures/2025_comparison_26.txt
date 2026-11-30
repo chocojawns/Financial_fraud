@@ -1,0 +1,42 @@
+26                                                            FEDERAL BUREAU OF INVESTIGATION
+
+IC3 Complaints in 2025
+
+
+
+
+
+
+Three Year Complaint            Loss Comparison
+
+
+ By Complaint Loss
+ Crime Type                                                  2025                2024                 2023
+ Advanced Fee                                     $155,910,852         $102,074,512        $134,516,577
+ BEC                                            $3,046,598,558       $2,770,151,146      $2,946,830,270
+ Botnet                                             $13,859,049           $8,860,202         $22,422,708
+ Charity                                             $7,907,609                       *                    *
+ Confidence/Romance                               $929,287,469         $672,009,052        $652,544,805
+ Credit Card/Check Fraud                          $282,670,235         $199,889,841        $173,627,614
+ Crimes Against Children                                         *          $519,424          $2,031,485
+ Data Breach                                      $435,240,992         $364,855,818        $534,397,222
+ Employment                                       $362,934,762         $264,223,271          $70,234,079
+ Extortion                                        $122,499,133         $143,185,736          $74,821,835
+ Government Impersonation                         $797,943,193         $405,624,084        $394,050,518
+ Harassment/Stalking                                $27,707,167         $10,611,223           $9,677,332
+ Identity Theft                                   $185,832,657         $174,354,745        $126,203,809
+ Investment                                     $8,648,617,756       $6,570,639,864      $4,570,275,683
+ IPR/Copyright and Counterfeit                      $26,667,006           $8,715,512          $7,555,329
+ Lottery/Sweepstakes/Inheritance                  $194,147,851         $102,212,250          $94,502,836
+ Malware                                            $19,370,572           $1,365,945          $1,213,317
+ Non-Payment/Non-Delivery                         $503,373,587         $785,436,888        $309,648,416
+ Other                                            $512,146,819         $280,278,325        $240,053,059
+ Overpayment                                        $22,898,075         $21,452,521          $27,955,195
+ Personal Data Breach                           $1,314,923,988       $1,453,296,303        $744,219,879
+ Phishing/Spoofing                                $215,843,126          $70,013,036          $18,728,550
+ Ransomware                                         $32,320,105         $12,473,156          $59,641,384
+ Real Estate                                      $275,110,419         $173,586,820        $145,243,348
+ SIM Swap                                           $17,366,758         $25,983,946          $48,798,103
+ Tech/Customer Support                          $2,134,675,818       $1,464,755,976        $924,512,658
+ Threats of Violence                                 $9,509,532           $1,842,186         $13,531,178
+* Crime Type or Descriptor was not captured in these years.

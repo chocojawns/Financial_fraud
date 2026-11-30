@@ -2,7 +2,7 @@
 
 **New, separate project:** [IC3 trend analysis, rankings, clustering, and graphs](ic3/README.md).
 Run `ic3_analysis.py` after installing `requirements-ic3.txt`. This does not run
-the EDGAR scan. Live IC3 source extraction still needs validation; see the IC3 notes.
+the EDGAR scan. Corrected extraction, source checks, findings, and graphs are in [the IC3 results](analysis/ic3_2021_2025/README.md).
 
 ## Draft annual-cost worksheet
 

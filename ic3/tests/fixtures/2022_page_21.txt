@@ -1,0 +1,32 @@
+2022 INTERNET CRIME REPORT                                                                                                           21
+
+2022 CRIME TYPES
+
+ By Victim Count
+
+ Crime Type                                            Victims                Crime Type                                      Victims
+ Phishing                                             300,497                 Government Impersonation                        11,554
+ Personal Data      Breach                              58,859                Advanced Fee                                    11,264
+ Non   -Payment/Non       -Delivery                     51,679                Other                                            9,966
+ Extortion                                              39,416                Overpayment                                      6,183
+ Tech Support                                           32,538                Lottery/Sweepstakes/Inheritance                  5,650
+ Investment                                             30,529                Data Breach                                      2,795
+ Identity Theft                                         27,922                Crimes    Against Children                       2,587
+
+ Credit Card/Check Fraud                                22,985                Ransomware                                       2,385
+ BEC                                                    21,832                Threats of Violence                              2,224
+ Spoofing                                               20,649                IPR/Copyright/Counterfeit                        2,183
+ Confidence/Romance                                     19,021                SIM Swap                                         2,026
+ Employment                                             14,946                Malware                                             762
+ Harassment/Stalking                                    11,779                Botnet                                              568
+ Real Estate                                            11,727
+
+
+ Descriptors*
+ Cryptocurrency                                         31,310                Cryptocurrency Wallet                           20,781
+
+*These descriptors relate to the medium or tool used to facilitate the crime and are used by the IC3 for                       tracking
+purposes only. They are available as descriptors only after another crime type has been selected. Please see Appendix
+B for more information regarding IC3 data.
+
+

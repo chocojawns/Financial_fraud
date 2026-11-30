@@ -1,0 +1,41 @@
+22                                                                        FEDERAL BUREAU OF INVESTIGATION
+
+2022 CRIME TYPES                           continued
+
+ By Victim Loss
+
+ Crime Type                                     Loss               Crime Type                                          Loss
+ Investment                              $3,311,742,206            Lottery/Sweepstakes/Inheritance                $83,602,376
+ BEC                                     $2,742,354,049            SIM Swap                                       $72,652,571
+ Tech Support                              $806,551,99     3       Extortion                                       $54,335,128
+
+ Personal Data Breach                      $742,438,136            Employment                                     $52,204,269
+ Confidence/Romance                        $735,882,192            Phishing                                       $52,089,159
+ Data Breach                               $459,321,859            Overpayment                                    $38,335,772
+ Real Estate                               $396,932,821            Ransomware                                    *$34,353,237
+ Non-Payment/Non-Delivery                  $281,770,073            Botnet                                         $17,099,378
+ Credit Card/Check Fraud                   $264,148,905            Malware                                          $9,326,482
+ Government Impersonation                  $240,553,091            Harassment/Stalking                              $5,621,402
+ Identity Theft                            $189,205,793            Threats of Violence                              $4,972,099
+ Other                                     $117,686,789            IPR/Copyright/Counterfeit                        $4,591,177
+ Spoofing                                  $107,926,252            Crimes Against Children                            $577,464
+ Advanced Fee                              $104,325,444
+
+   Descriptors**
+ Cryptocurrency                          $2,496,196,530            Cryptocurrency Wallet                      $1,349,090,883
+
+ * Regarding ransomware adjusted losses, this number does not include estimates of lost business, time, wages,
+ files, or equipment, or any third-party remediation services acquired by a victim. In some cases, victims do not
+ report any loss amount to the FBI, thereby creating an artificially low overall ransomware loss rate. Lastly, the
+ number only represents what victims report to the FBI via the IC3 and does not account for victim direct reporting
+ to FBI field offices/agents.
+
+ **These descriptors relate to the medium or tool used to facilitate the crime and are used by the IC3 for tracking
+ purposes only. They are available only after another crime type has been selected. Please see Appendix B for more
+ information regarding IC3 data.
+
+
+
+
+
+

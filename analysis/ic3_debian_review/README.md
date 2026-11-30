@@ -1,3 +1,5 @@
+> Superseded: the supplied PDFs enabled extraction repair. See the [corrected results](../ic3_2021_2025/README.md). This audit documents the original run.
+
 # IC3 Debian results: source-data review
 
 **Status: the program completed, but the input extraction is not yet fit for
