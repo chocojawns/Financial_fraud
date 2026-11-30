@@ -148,3 +148,6 @@ adding annual/quarterly forms changes the denominator relative to the Debian
 This does not measure causal effects on S&P 500 returns, fraud proceeds, or AI's
 impact. Stock-market effects would require dated, validated events and separate
 market-return data. No LLM or API key has been added.
+
+
+[Study guide: what the numbers mean, business implications, and future work](analysis/ic3_2021_2025/STUDY_GUIDE.md).

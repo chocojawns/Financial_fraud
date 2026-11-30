@@ -1,0 +1,47 @@
+39  202 5  I C 3 A N N UA L R EP O RT 
+ 
+Artificial Intelligence (AI) Used in Cybercrime 
+ 
+Like most technology, artificial intelligence (AI) is a tool 
+which can be used for legitimate, helpful purposes or for 
+criminal motives. AI technology enables the  creation of 
+convincing synthetic content , such as social media 
+profiles and personalized conversations , often in mass 
+quantities. People have manipulated video and audio 
+similarly for decades, but the widespread availability of 
+this developing technology makes it possible to create 
+high-quality content. AI-enabled synthetic content is 
+becoming increasingly difficult to detect and easier to 
+make, which allows criminal actors to potentially conduct successful fraud schemes against 
+individuals, businesses, and financial institutions.  
+In 2025, IC3 received more than 22,000 complaints reporting AI-related information. 
+Adjusted losses of these complaints exceed $893 million.  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BEC: Chat generators can quickly create official -sounding emails mimicking a 
+company's CEO or other officials. These emails can contain phishing links or 
+directions to wire funds. Voice cloning can also be used to request wire payment or 
+provide employee. There are multiple BEC tactics, and not all are AI-enabled. In 2025, 
+businesses reported losses over $30 million to BEC scams involving AI. 
+ 
+Confidence/Romance Scams : Scammers are creating fake profiles and scripts 
+produced by AI chat generators to make speech more believable. In 2025, victims lost 
+over $19 million to Confidence/Romance scams with a likely AI -nexus. This type of 
+scam also includes grandparent scams, or “distress” scams, in which voice cloning 
+technology is used to mimic the sound of a loved one in distress. Victims claimed 
+losses over $5 million in 2025 to distress scams. This type of scam is evolving to 
+mimic other family membe rs or close friends in different types of emergency 
+scenarios.  
+ 
+How AI Could Be Used in Frauds/Scams 
+22,364 Complaints 
+ 
+$893,346,472  
+Losses 

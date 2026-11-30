@@ -1,0 +1,47 @@
+17  202 5  I C 3 A N N UA L R EP O RT 
+ 
+IC3 Recovery Asset Tea m - Financial Fraud 
+Kill Chain  in 2025  
+ 
+Established in 2018, the IC3 RAT streamlines 
+communications with financial institutions and FBI field 
+offices to assist in the freezing of funds for victims of 
+fraudulent domestic and international transactions via 
+the FFKC.  
+For the domestic FFKC process, the IC3 RAT will expand 
+the FFKC process beyond the initial recipient bank if 
+information is provided during the FFKC initiation on 
+“second hop” transactions to other domestic or 
+international accounts to request freezes on as much of 
+the lost funds as possible. For the international FFKC 
+process, the IC3 RAT coordinates with the Financial Crimes Enforcement Network Rapid 
+Response Team and law enforcement entities, including FBI LEGAT offices and international 
+law enforcement partners to assist in freezing funds. 
+ 
+Domestic FFKC International FFKC 
+3,574 Incidents 326 Incidents 
+$507,042,623 Frozen $171,970,560 Frozen 
+ 
+In the past, the majority of FFKC incidents  initiated by the IC3 RAT were Business Email 
+Compromises (BECs), however in 2025 the FFKC process saw a rise in Tech Support and 
+Account Takeover (ATO) initiations. ATO-related incidents can contain upwards of 50 or more 
+transactions to different recipient accounts at multiple banks happening simultaneously via 
+ACH transactions. It is extremely important for individuals and businesses to follow this 
+guidance: 
+• If you discover a fraudulent transfer, time is of the essence. Immediately, contact 
+your financial institution and request a recall of the funds along with any 
+necessary indemnification documents. Different financial institutions have 
+varying policies; it is important to know what assistance your financial institution 
+will provide when attempting to recover funds.  
+• Regardless of the amount lost, file a complaint at www.ic3.gov. Be sure to include 
+the full transaction details in your report. IC3 may be able to assist both the 
+financial institutions and law enforcement in freezing funds. 
+ 
+3,900 Incidents 
+ 
+$1,163,919,846 
+Attempted Theft 
+ 
+$679,013,183 Frozen 
+ 
+58% Success Rate 

@@ -162,3 +162,6 @@ python ic3_ai.py
 This uses your latest local combined dataset, or the published combined JSON if
 there is no local run. It saves a fresh AI output folder under `ic3_results/`.
 The terminal requests the key with hidden input; headless runs use the environment.
+
+
+[Study guide: what the numbers mean, business implications, and future work](STUDY_GUIDE.md).
