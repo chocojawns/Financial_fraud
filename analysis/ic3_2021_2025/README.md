@@ -1,4 +1,9 @@
 > **Presentation qualification:** source notes differ: 2021–2022 allow multiple
+
+> **Current stage: question-to-data alignment.** Existing reports and slides are
+> exploratory drafts, not the settled study. Read the [alignment review](../../RESEARCH_ALIGNMENT.md)
+> before expanding or interpreting the prototype as a final research argument.
+
 > crime types per complaint, while 2024–2025 specify one. Treat five-year category
 > growth as a comparison of reported amounts, not fully comparable incidence growth.
 > Category totals include international complaints. The [Monday draft](../presentation_draft/README.md)
@@ -140,8 +145,8 @@ US state totals need not equal the overall IC3 figures, which can include other
 geographies and reports without usable location information.
 
 The current program can send one request to OpenAI after calculation. It asks for
-a business interpretation grounded in the JSON, with evidence IDs and proposed
-controls distinguished from measured effects. API commentary is saved as a draft
+an evidence review grounded in the JSON, with evidence IDs, supported observations,
+and unanswered questions. The current prompt no longer requests a prevention pilot. API commentary is saved as a draft
 for human review. This published run used no API key and contains no live model
 analysis; see [AI_STATUS.md](AI_STATUS.md). The API path was tested with mocks.
 

@@ -75,6 +75,9 @@ class StateAndAITests(unittest.TestCase):
             self.assertIn('crime:2025:Example', request['input'])
             self.assertNotIn('long raw line', request['input'])
             self.assertIn('not their cross-tabulation', request['instructions'])
+            self.assertIn('Do not select or broaden the research question', request['instructions'])
+            self.assertIn('not a fraud-only state series', request['instructions'])
+            self.assertNotIn('a proposed measurable prevention pilot', request['instructions'])
             self.assertTrue((Path(name) / 'AI_ANALYSIS_DRAFT.md').exists())
             self.assertNotIn('not-a-real-secret', ''.join(p.read_text() for p in Path(name).iterdir()))
 

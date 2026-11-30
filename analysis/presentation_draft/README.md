@@ -1,5 +1,10 @@
 # Monday advisor draft; possible Wednesday presentation
 
+> **Current stage: question-to-data alignment.** Existing reports and slides are
+> exploratory drafts, not the settled study. Read the [alignment review](../../RESEARCH_ALIGNMENT.md)
+> before expanding or interpreting the prototype as a final research argument.
+
+
 **Draft discussion: Monday, November 30, 2026. Possible presentation: Wednesday, December 2.**
 
 [Open the eight-page PDF](MONDAY_REVIEW_DRAFT.pdf). Present pages 1–6; pages 7–8

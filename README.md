@@ -1,5 +1,10 @@
 # S&P 500 fraud disclosure discovery
 
+> **Current stage: question-to-data alignment.** Existing reports and slides are
+> exploratory drafts, not the settled study. Read the [alignment review](RESEARCH_ALIGNMENT.md)
+> before expanding or interpreting the prototype as a final research argument.
+
+
 **New, separate project:** [IC3 category/state trends, clustering, graphs, and optional OpenAI analysis](ic3/README.md).
 Run `ic3_analysis.py` after installing `requirements-ic3.txt`. This does not run
 the EDGAR scan. Corrected extraction, source checks, findings, and graphs are in [the IC3 results](analysis/ic3_2021_2025/README.md).

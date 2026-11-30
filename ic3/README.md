@@ -76,7 +76,9 @@ model available to your account. No command-line arguments are required.
 The program sends one compact JSON request with the calculated numbers, evidence
 IDs, source pages, and limitations. The Responses API call uses `store=False`.
 Python performs the math. OpenAI is asked to explain findings, distinguish facts
-from hypotheses, and propose a measurable business-control pilot with citations.
+from hypotheses, and identify supported observations and unanswered questions.
+It does not choose a thesis, force a prevention pilot, forecast, or invent event
+explanations. See the [alignment review](../RESEARCH_ALIGNMENT.md).
 
 - `research_data.json`: full calculated dataset and provenance.
 - `ai_input.json`: exact evidence sent when an API key is supplied.
