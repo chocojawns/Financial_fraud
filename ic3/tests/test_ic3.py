@@ -79,6 +79,13 @@ class IC3Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(data)
 
+    def test_real_run_label_fragments_and_footer_are_rejected(self):
+        for label in ['Business Email', 'Internet Crime Report', 'Ipr/Copyright And', 'Non-Payment/']:
+            data = synthetic_data()
+            data.loc[0, 'category'] = label
+            with self.assertRaisesRegex(ValueError, 'Incomplete category labels'):
+                validate(data)
+
     def test_change_decomposition_sums_to_observed_change(self):
         data = add_metrics(synthetic_data())
         for category, group in data.groupby('category'):

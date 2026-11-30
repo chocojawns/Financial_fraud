@@ -21,17 +21,17 @@ If Debian says the venv module is unavailable, install `python3-venv` with your
 system package manager first. On Windows use a Python virtual environment and
 the same requirements file and script.
 
-## Current status: analysis code tested; real data not yet validated here
+## Current status: uploaded run needs source-data repair
 
-This cloud environment denies access to `www.ic3.gov`. IC3/FBI domains have been
-added to the saved environment draft but are not applied to the running instance.
-No real IC3 ranking, selected k, or empirical finding has been produced here.
-Offline tests use **explicitly synthetic fixtures**, not research observations.
+The Debian run completed, but review found truncated category names, separated
+count/loss records, and page footers interpreted as data. **Do not present its
+rankings or clusters as verified findings.** See the
+[actual-data audit](../analysis/ic3_debian_review/README.md).
 
-Source table extraction is intentionally strict but has not yet been validated
-against these five live PDFs. A changed PDF layout stops the program rather
-than silently filling bad values. Checking the first extracted table against its
-source is the next required validation step, not an optional cosmetic check.
+Validation now rejects known malformed labels. This safeguard is not a complete
+PDF-parser fix. The original 2021–2025 reports are needed to repair extraction and
+verify category definitions before regenerating the analysis. This cloud still
+cannot retrieve IC3 reports under its current network permissions.
 
 ## Source data
 

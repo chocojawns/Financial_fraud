@@ -18,6 +18,11 @@ PAIR = re.compile(r"([A-Za-z][A-Za-z /&'’(),.\-]*?)\s+(\$?\s*\d[\d,]*)(?=\s+[A
 REQUIRED = {'year', 'category', 'source_category', 'reported_count', 'count_unit', 'reported_loss_usd',
             'count_page', 'loss_page', 'count_evidence', 'loss_evidence', 'source_url', 'source_sha256'}
 
+# These fragments were observed in the uploaded real run. Reject them; do not
+# guess a full label or silently include footer numbers in the statistics.
+INCOMPLETE_LABELS = {'Ic', 'Internet Crime Report', 'Business Email', 'Tech/Customer',
+                     'Crimes Against', 'Government'}
+
 
 def category_name(label):
     label = re.sub(r'\s+', ' ', label.replace('*', '')).strip(' -:')
@@ -51,7 +56,7 @@ def parse_pages(pages, year, url, checksum):
             line = re.sub(r'\s+', ' ', line.replace('*', '')).strip()
             if re.search(r'\.{3,}', line):
                 continue
-            if re.search(r'internet crime complaint center|federal bureau|annual report|www\.|https?:|ic3\.gov', line, re.I):
+            if re.search(r'internet crime complaint center|internet crime report|federal bureau|annual report|www\.|https?:|ic3\.gov', line, re.I):
                 continue
             for match in PAIR.finditer(line):
                 raw, value = match.groups()
@@ -104,6 +109,13 @@ def validate(frame):
         raise ValueError('Input is missing required provenance/numeric columns: ' + ', '.join(sorted(REQUIRED - set(frame))))
     frame = frame.copy()
     frame['category'] = frame['category'].map(category_name)
+    broken = frame['category'].isin(INCOMPLETE_LABELS)
+    broken |= frame['category'].str.endswith(('/', ' And'))
+    if broken.any():
+        labels = ', '.join(sorted(set(frame.loc[broken, 'category'])))
+        raise ValueError('Incomplete category labels or report footers found: ' + labels
+                         + '. Review the original PDF table and wrapped lines before analysis; '
+                         'these labels must not be guessed or clustered.')
     years = pd.to_numeric(frame['year'], errors='raise')
     if not years.isin(YEARS).all():
         raise ValueError('Unexpected or fractional report year')
