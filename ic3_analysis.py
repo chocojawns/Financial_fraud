@@ -55,15 +55,24 @@ def category_trends(data):
     rows = []
     for category, group in data.groupby('category'):
         group = group.sort_values('year')
-        full = set(group['year']) == set(YEARS) and group[['reported_count', 'reported_loss_usd']].notna().all().all()
-        same_unit = group['count_unit'].nunique() == 1
+        all_years = set(group['year']) == set(YEARS)
+        loss_full = all_years and group['reported_loss_usd'].notna().all()
+        count_full = all_years and group['reported_count'].notna().all()
+        full = loss_full and count_full
+        units = group.loc[group['reported_count'].notna(), 'count_unit'].dropna()
+        same_unit = units.nunique() == 1
         first, last = group.iloc[0], group.iloc[-1]
         loss_cagr = (100 * ((last['reported_loss_usd'] / first['reported_loss_usd']) ** (1 / (YEARS[-1] - YEARS[0])) - 1)
-                     if full and first['reported_loss_usd'] > 0 else np.nan)
+                     if loss_full and first['reported_loss_usd'] > 0 else np.nan)
         count_cagr = (100 * ((last['reported_count'] / first['reported_count']) ** (1 / (YEARS[-1] - YEARS[0])) - 1)
-                      if full and same_unit and first['reported_count'] > 0 else np.nan)
+                      if count_full and same_unit and first['reported_count'] > 0 else np.nan)
         rows.append({'category': category, 'observed_years': len(group), 'complete_numeric_panel': full,
                      'consistent_count_unit': same_unit, 'first_year': first['year'], 'last_year': last['year'],
+                     'complete_loss_panel': loss_full, 'complete_count_panel': count_full,
+                     'count_units': ' | '.join(sorted(set(units.astype(str)))),
+                     'source_label_variants': ' | '.join(sorted(set(group.get('source_category', group['category']).dropna().astype(str)))),
+                     'loss_years': ' | '.join(map(str, group.loc[group['reported_loss_usd'].notna(), 'year'])),
+                     'count_years': ' | '.join(map(str, group.loc[group['reported_count'].notna(), 'year'])),
                      'first_loss_usd': first['reported_loss_usd'], 'last_loss_usd': last['reported_loss_usd'],
                      'nominal_loss_cagr_percent': loss_cagr, 'count_cagr_percent': count_cagr})
     return pd.DataFrame(rows)
@@ -147,10 +156,12 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
         ax.set_title(f'{int(latest.year.iloc[0])}: {title}', loc='left', fontweight='bold')
         ax.set_xlim(left=0); ax.grid(axis='x', alpha=.15)
         save(fig, name)
-    full = category_trends(data).query('complete_numeric_panel and consistent_count_unit')['category']
+    panels = category_trends(data)
+    full = panels.loc[panels['complete_loss_panel'], 'category']
     names = latest[latest['category'].isin(full)].nlargest(5, 'reported_loss_usd')['category'].tolist()
     if not names:
-        raise ValueError('No comparable five-year category panel for trend graphs')
+        raise ValueError('No complete five-year LOSS series after label normalization. '
+                         'Review panel_audit.csv for missing years/values; no data were filled or invented.')
     fig, ax = plt.subplots(figsize=(11, 6))
     for name in names:
         group = data[data['category'] == name].sort_values('year')
@@ -159,13 +170,21 @@ def plot_outputs(data, latest, clustered, scores, folder, selected_k):
     ax.set_ylim(bottom=0); ax.set_title('Five-year loss trends: five largest comparable categories', loc='left')
     ax.legend(fontsize=8); ax.grid(alpha=.15); save(fig, '03_loss_trends')
     fig, ax = plt.subplots(figsize=(11, 6))
-    for name in names:
+    count_panel = panels.loc[panels['complete_count_panel'] & panels['consistent_count_unit'], 'category']
+    source_unit = clustered['count_unit'].iloc[0]
+    count_names = latest[latest['category'].isin(count_panel) & (latest['count_unit'] == source_unit)].nlargest(5, 'reported_count')['category'].tolist()
+    for name in count_names:
         group = data[data['category'] == name].sort_values('year')
         ax.plot(group['year'], group['reported_count'] / 1000, marker='o', label=name)
-    unit = latest['count_unit'].dropna().iloc[0].replace('_', ' ')
+    unit = clustered['count_unit'].iloc[0].replace('_', ' ')
     ax.set_xticks(YEARS); ax.set_xlabel('Report year'); ax.set_ylabel(f'{unit.capitalize()} (thousands)')
-    ax.set_ylim(bottom=0); ax.set_title('Reported frequency trends — same categories as loss chart', loc='left')
-    ax.legend(fontsize=8); ax.grid(alpha=.15); save(fig, '04_frequency_trends')
+    ax.set_ylim(bottom=0); ax.set_title('Frequency trends: complete series with consistent source count units', loc='left')
+    if count_names:
+        ax.legend(fontsize=8)
+    else:
+        ax.text(.5, .5, 'No comparable five-year count series.\nSource count units or coverage changed.\nLoss trends are analyzed separately.',
+                ha='center', va='center', transform=ax.transAxes)
+    ax.grid(alpha=.15); save(fig, '04_frequency_trends')
     values = latest.dropna(subset=['loss_per_reported_count_usd']).nlargest(10, 'loss_per_reported_count_usd')
     fig, ax = plt.subplots(figsize=(11, 6))
     ax.barh(values['category'], values['loss_per_reported_count_usd'], color='#6b5a9a'); ax.invert_yaxis()
@@ -204,7 +223,7 @@ def write_report(folder, data, latest, trends, profiles, sensitivity, source_met
             return f'${value:,.2f}' if money else f'{value:,.0f}'
         return '\n'.join(f'| {r.category} | {number(r.reported_count)} | {number(r.reported_loss_usd, True)} | '
                          f'{number(r.loss_per_reported_count_usd, True)} |' for r in frame.itertuples())
-    full = trends[trends['complete_numeric_panel'] & trends['consistent_count_unit']]
+    full = trends[trends['complete_loss_panel']]
     leaders = full.sort_values('nominal_loss_cagr_percent', ascending=False).head(5)
     growth_text = '\n'.join(f'- **{r.category}:** nominal loss CAGR {r.nominal_loss_cagr_percent:.1f}%.'
                              for r in leaders.itertuples() if pd.notna(r.nominal_loss_cagr_percent))
@@ -392,11 +411,21 @@ def main():
         data, method = load(ROOT / 'ic3' / 'input')
         data.to_csv(folder / 'normalized_data.csv', index=False)
         data = add_metrics(data)
+        trends = category_trends(data)
+        trends.to_csv(folder / 'panel_audit.csv', index=False)
+        source_audit = []
+        for year, group in data.groupby('year'):
+            source_audit.append({'year': year, 'category_rows': len(group),
+                                 'rows_with_count': int(group['reported_count'].notna().sum()),
+                                 'rows_with_loss': int(group['reported_loss_usd'].notna().sum()),
+                                 'count_units': ' | '.join(sorted(set(group['count_unit'].dropna().astype(str))))})
+        pd.DataFrame(source_audit).to_csv(folder / 'source_year_audit.csv', index=False)
+        print('Complete five-year loss series:', int(trends['complete_loss_panel'].sum()))
+        print('Comparable five-year count series:', int((trends['complete_count_panel'] & trends['consistent_count_unit']).sum()))
         latest = data[data['year'] == YEARS[-1]].copy()
         if latest['reported_loss_usd'].notna().sum() < 20:
             raise ValueError('Need at least 20 observed loss categories for distinct top/bottom 10 rankings')
         clustered, scores, profiles, sensitivity = cluster_categories(latest)
-        trends = category_trends(data)
         data.to_csv(folder / 'metrics.csv', index=False)
         trends.to_csv(folder / 'category_trends.csv', index=False)
         latest.nlargest(10, 'reported_loss_usd').to_csv(folder / 'highest_10_reported_losses.csv', index=False)

@@ -21,8 +21,11 @@ REQUIRED = {'year', 'category', 'source_category', 'reported_count', 'count_unit
 
 def category_name(label):
     label = re.sub(r'\s+', ' ', label.replace('*', '')).strip(' -:')
+    label = re.sub(r'\s*([/&])\s*', r'\1', label)
     key = re.sub('[^a-z0-9]', '', label.lower())
-    return ALIASES.get(key, label)
+    # Reports change typography (e.g. INVESTMENT vs Investment). Preserve the
+    # original in source_category, but do not treat capitalization as a new crime.
+    return ALIASES.get(key, label.title())
 
 
 def parse_pages(pages, year, url, checksum):
@@ -100,6 +103,7 @@ def validate(frame):
     if not REQUIRED <= set(frame):
         raise ValueError('Input is missing required provenance/numeric columns: ' + ', '.join(sorted(REQUIRED - set(frame))))
     frame = frame.copy()
+    frame['category'] = frame['category'].map(category_name)
     years = pd.to_numeric(frame['year'], errors='raise')
     if not years.isin(YEARS).all():
         raise ValueError('Unexpected or fractional report year')

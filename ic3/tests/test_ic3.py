@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 import pandas as pd
 
-from ic3_data import YEARS, parse_pages, validate
+from ic3_data import YEARS, category_name, parse_pages, validate
 from ic3_analysis import add_metrics, category_trends, cluster_categories, main
 
 
@@ -103,6 +103,28 @@ class IC3Tests(unittest.TestCase):
         self.assertTrue(np.isnan(row['count_yoy_percent']))
         self.assertTrue(np.isnan(row['count_effect_usd']))
         self.assertFalse(category_trends(metrics).iloc[0]['consistent_count_unit'])
+        self.assertTrue(category_trends(metrics).iloc[0]['complete_loss_panel'])
+        self.assertFalse(np.isnan(category_trends(metrics).iloc[0]['nominal_loss_cagr_percent']))
+
+    def test_typography_is_normalized_but_different_crime_scopes_are_not_merged(self):
+        self.assertEqual(category_name('INVESTMENT'), category_name('Investment'))
+        self.assertEqual(category_name('Non-Payment / Non-Delivery'), category_name('Non-Payment/Non-Delivery'))
+        self.assertNotEqual(category_name('BEC/EAC'), category_name('Business Email Compromise'))
+        frame = synthetic_data()
+        frame.loc[frame.year >= 2024, 'category'] = frame.loc[frame.year >= 2024, 'category'].str.upper()
+        frame.loc[frame.year >= 2024, 'source_category'] = frame.loc[frame.year >= 2024, 'source_category'].str.upper()
+        normalized = validate(frame)
+        panels = category_trends(add_metrics(normalized))
+        self.assertEqual(len(panels), 24)
+        self.assertTrue(panels['complete_loss_panel'].all())
+
+    def test_missing_count_does_not_erase_a_complete_dollar_loss_series(self):
+        frame = synthetic_data().iloc[:5].copy()
+        frame.loc[frame.year == YEARS[1], 'reported_count'] = np.nan
+        panel = category_trends(add_metrics(frame)).iloc[0]
+        self.assertTrue(panel['complete_loss_panel'])
+        self.assertFalse(panel['complete_count_panel'])
+        self.assertFalse(np.isnan(panel['nominal_loss_cagr_percent']))
 
     def test_k_selection_is_highest_tested_silhouette_not_five_year_clustering(self):
         data = add_metrics(synthetic_data())
@@ -145,6 +167,21 @@ class IC3Tests(unittest.TestCase):
             self.assertTrue((output / 'RUN_STATUS.md').exists())
             self.assertFalse((output / 'ANALYSIS.md').exists())
             self.assertEqual(len(list(output.glob('*.png'))), 0)
+
+    def test_workflow_keeps_loss_trends_when_count_units_change(self):
+        frame = synthetic_data()
+        frame.loc[frame.year >= 2024, 'category'] = frame.loc[frame.year >= 2024, 'category'].str.upper()
+        frame.loc[frame.year >= 2024, 'count_unit'] = 'reported_complaints'
+        with tempfile.TemporaryDirectory() as folder, \
+             patch('ic3_analysis.ROOT', Path(folder)), \
+             patch('ic3_analysis.load', return_value=(validate(frame), 'SYNTHETIC TEST ONLY')), \
+             patch('builtins.print'):
+            self.assertEqual(main(), 0)
+            output = next((Path(folder) / 'ic3_results').iterdir())
+            self.assertTrue((output / '03_loss_trends.png').exists())
+            panels = pd.read_csv(output / 'panel_audit.csv')
+            self.assertTrue(panels['complete_loss_panel'].all())
+            self.assertFalse(panels['consistent_count_unit'].any())
 
 
 if __name__ == '__main__':

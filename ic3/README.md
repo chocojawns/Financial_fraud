@@ -124,3 +124,20 @@ Tests cover provenance parsing, invalid/missing data, units, zero bases,
 decomposition arithmetic, clustering, silhouette selection, and all seven graph
 outputs using synthetic data in temporary directories. They do not establish
 the correctness of an unreviewed live PDF extraction.
+
+## Troubleshooting five-year matching
+
+Capitalization and spacing around slashes are normalized; original labels remain
+in the source column. Substantively different category names are not merged.
+Dollar-loss series and count series are checked separately. A change from a
+victim-count label to a complaint-count label blocks that count comparison, not
+an otherwise complete dollar-loss series. A missing count is not a missing loss.
+If no consistent count series exists, the count chart explains the gap instead
+of joining unlike units. No missing years are filled or interpolated.
+
+`panel_audit.csv` lists each category's observed years, source-label variants,
+units, and completeness for losses/counts separately. `source_year_audit.csv`
+shows how many count/loss observations were extracted in each year. If there
+are still no complete loss series, analysis stops and these files identify the
+missing data for review. The rotated-text PDF warning alone does not establish
+which values are missing; verify the source pages against normalized_data.csv.
