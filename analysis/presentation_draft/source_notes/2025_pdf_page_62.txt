@@ -1,0 +1,40 @@
+F ED ER A L BU R EAU  O F  I N V E ST I G AT I O N 
+ 
+62 
+Appendix C: Additional Information about IC3 Data 
+• As appropriate, complaints are reviewed by IC3 analysts who apply descriptive data, 
+such as crime type and adjusted loss.  
+• Descriptive data for complaints, such as crime type or loss, is variable and can evolve 
+based upon investigative or analytical proceedings. Statistics are an assessment taken 
+at a point in time, which may change. 
+• Complainants are not required to provide an age range. Not all complaints include an 
+associated age range. Those without this information are excluded from tables depicting 
+age ranges.  
+• Each complaint will only have one crime type.  
+• Complainant is identified as the individual filing a complaint. 
+• Some complainants may have filed more than once, creating a possible duplicate 
+complaint. Losses are de-duplicated as much as possible. 
+• Losses reported in foreign currencies are converted to U.S. dollars when possible. 
+• Regarding Ransomware adjusted losses: This number does not include estimates of lost 
+business, time, wages, files, or equipment, or any third -party remediation services 
+acquired by an entity. In some cases, entities do not report any loss amount to the FBI, 
+thereby creating an artificially low overall ransomware loss rate. Lastly, the number only 
+represents what entities report to the FBI via IC3 and do not account for the entity directly 
+reporting to FBI field offices/agents. 
+• Regarding Business Email Compromise counts: A whole number is given to depict the 
+overall complaint count and includes when a 60+ complainant may be reporting on 
+behalf of a business or personally. 
+• All location-based reports are generated from information entered when known/provided 
+by the complainant. 
+o Regarding State-related statistics: This information is based on the total number of 
+complaints from each state, American Territory, and the District of Columbia when 
+the complainant provided state information. 
+o Complaint counts represent the number of individual complaints received from each 
+state and do not represent the number of individuals filing a complaint.  
+o Per 100K Citizens: This information is based on the estimated 2025 Census estimated 
+data and the total number of complaints from each state, the District of Columbia, 
+and Puerto Rico for which the complainant provided state information. 
+https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-
+total.html#v2025 
+ 
+ 

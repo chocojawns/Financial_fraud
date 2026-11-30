@@ -1,3 +1,9 @@
+> **Presentation qualification:** source notes differ: 2021–2022 allow multiple
+> crime types per complaint, while 2024–2025 specify one. Treat five-year category
+> growth as a comparison of reported amounts, not fully comparable incidence growth.
+> Category totals include international complaints. The [Monday draft](../presentation_draft/README.md)
+> uses 2024–2025 for its main comparison and retains the five-year view as background.
+
 # IC3: reported crime frequency, financial severity, and category profiles
 
 ## Scope and provenance

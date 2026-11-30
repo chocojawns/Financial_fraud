@@ -1,0 +1,53 @@
+202 3 INTERNET CRIME REPORT  
+ 
+33 
+APPENDIX B: ADDITIONAL INFORMATION ABOUT IC3 DATA 
+• As appropriate, complaints are reviewed by IC3 analysts, who apply a crime type and adjust the total 
+loss.  
+ 
+• Crime Types and losses can be variable and can evolve based upon investigative or analytical 
+proceedings. Statistics are an assessment taken at a point in time, which can change. 
+ 
+• Complainant/Entity is identified as the individual filing a complaint. 
+ 
+• Some complainants may have filed more than once, creating a possible duplicate complaint. 
+ 
+• All location-based reports are generated from information entered when known/provided by the 
+complainant. 
+ 
+• Losses reported in foreign currencies are converted to U.S. dollars when possible. 
+ 
+• Complaint counts represent the number of individual complaints received from each state and do not 
+represent the number of individuals filing a complaint.  
+ 
+• Subject is identified as the individual perpetrating the scam as reported by the complainant. 
+ 
+• “Count by Subjects per state” is the number of subjects per state, as reported by complainants. 
+ 
+• “Losses Attributed to Subjects per Destination State ” is the am ount swindled by the subject, as 
+reported by the complainant, per state. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 

@@ -151,3 +151,6 @@ market-return data. No LLM or API key has been added.
 
 
 [Study guide: what the numbers mean, business implications, and future work](analysis/ic3_2021_2025/STUDY_GUIDE.md).
+
+
+[Monday advisor draft and possible Wednesday presentation](analysis/presentation_draft/README.md): PDF, speaking notes, source checks, and likely questions.
