@@ -1,0 +1,4 @@
+cluster,categories,median_count,median_loss_per_count_usd,median_total_loss_usd,volume_profile,severity_profile,category_examples
+1,6,26616.0,1329.8502744939196,75103150.0,higher,lower,Crimes Against; Extortion; Harassment/Stalking; Identity Theft; Phishing/Spoofing
+2,10,2290.0,18634.36047402649,24782540.5,lower,lower,Advanced Fee; Botnet; Charity; Data Breach; IPR/Copyright and
+3,11,24768.0,39945.73743516365,929287469.0,higher,higher,AI Related; Business Email; Confidence/Romance; Cryptocurrency; Employment

@@ -1,0 +1,6 @@
+year,category_rows,rows_with_count,rows_with_loss,count_units
+2021,35,31,33, | reported_victims
+2022,31,30,28, | reported_victims
+2023,30,28,21, | reported_complaints
+2024,31,28,27, | reported_complaints
+2025,31,29,29, | reported_complaints
