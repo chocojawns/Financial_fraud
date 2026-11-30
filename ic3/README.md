@@ -1,6 +1,7 @@
 # IC3 crime and financial-loss analysis
 
-A separate program from the EDGAR scanner. Run one file; no arguments or API key.
+A separate program from the EDGAR scanner. Run one file with no arguments.
+Calculations need no key; optional OpenAI commentary uses your API key.
 
 [Read the six-step program walkthrough](WALKTHROUGH.md). The terminal displays
 each step and the k/silhouette comparison so you can follow the decision process.
@@ -30,7 +31,7 @@ original Debian analysis. They cover 135 crime-category observations and ten
 separate descriptor observations from the 2021–2025 annual reports.
 
 The 26 latest-year categories were also checked against the independent
-three-year comparison tables in the 2025 PDF. Seventeen tests cover source
+three-year comparison tables in the 2025 PDF. Twenty-three tests cover source
 layouts and calculation behavior. This is verification against the uploaded
 report versions; it is not an independent audit of FBI collection/reporting.
 
@@ -38,6 +39,54 @@ Historical labels with changed scopes are not automatically joined. Earlier
 victim counts are not stitched to later complaint counts. The loss graph uses
 five-year series; the frequency graph uses the consistent 2023–2025 complaint
 series. Elder-fraud and cryptocurrency supplements are not added to main totals.
+
+## State extension and combined JSON
+
+The same five PDFs are read once per run for both categories and state tables.
+No separate state-by-state web scan is needed. The state parser requires all
+50 states, DC, and six territories in both count and loss tables for every year.
+
+`states/` contains 285 source-backed observations, annual growth, loss/complaint,
+five-year nominal loss change/CAGR, highest/lowest ten state totals, a readable
+report, and three PNG/SVG graphs. Only the 50 states enter those rankings.
+`research_data.json` combines category metrics, descriptor observations, state
+metrics/trends, category k-means diagnostics, source evidence, and limitations.
+It is a new combined dataset; `method.json` remains clustering metadata.
+
+The 2021–22 state footnotes explicitly define counts as complaints even though
+the table heading says Victims. That documented state-table exception permits a
+consistent complaint denominator; the original heading is preserved. It does
+not change the conservative handling of national category denominators.
+
+State totals describe reported harm by complainant location, not individual
+risk, business headquarters, or offenders. Population is not yet included.
+National crime-type and state tables do not provide a state-by-crime cross-tab;
+the program and LLM must not infer one. All internet-crime totals are not fraud-only.
+
+## OpenAI commentary
+
+After the calculations finish, the terminal asks for your OpenAI API key with
+hidden input. Press Enter to skip commentary. The key is not saved or put in Git.
+API requests use your OpenAI API billing, separate from a ChatGPT subscription.
+
+For unattended/headless use, supply `OPENAI_API_KEY` in the process environment.
+The default model is `gpt-5-mini`; `OPENAI_MODEL` can select another Responses API
+model available to your account. No command-line arguments are required.
+
+The program sends one compact JSON request with the calculated numbers, evidence
+IDs, source pages, and limitations. The Responses API call uses `store=False`.
+Python performs the math. OpenAI is asked to explain findings, distinguish facts
+from hypotheses, and propose a measurable business-control pilot with citations.
+
+- `research_data.json`: full calculated dataset and provenance.
+- `ai_input.json`: exact evidence sent when an API key is supplied.
+- `AI_ANALYSIS_DRAFT.md`: model interpretation requiring human review.
+- `ai_run.json`: response/model, token usage, and input checksum; no key.
+- `AI_STATUS.md`: skipped/failed commentary without discarding the completed math.
+
+The first real API call remains to be tested with your account. Automated tests
+mock API responses and failure cases; no generated commentary is represented as
+verified research. The current published run completed without an API key.
 
 ## Source data
 
@@ -56,8 +105,8 @@ It keeps “reported victims” and “reported complaints” distinct. Missing 
 missing, not zero. Conflicting entries, missing years, and unreliable extraction
 stop the analysis. Tables with fewer than twenty paired categories are rejected.
 
-A manually source-checked `ic3/input/category_data.csv` can replace automatic
-extraction. See the schema in `ic3_data.py`. Every number still requires a report
+A manually source-checked `ic3/input/category_data.csv` can replace category
+extraction. The five PDFs are still required for state tables. See the schema in `ic3_data.py`. Every number still requires a report
 page and source-table line. The program cannot establish truth just because a
 user-supplied CSV passes type checks.
 
@@ -150,3 +199,14 @@ shows how many count/loss observations were extracted in each year. If there
 are still no complete loss series, analysis stops and these files identify the
 missing data for review. The rotated-text PDF warning alone does not establish
 which values are missing; verify the source pages against normalized_data.csv.
+
+
+To analyze the existing combined JSON **without rescanning**, run:
+
+```bash
+python ic3_ai.py
+```
+
+This uses your latest local combined dataset, or the published combined JSON if
+there is no local run. It saves a fresh AI output folder under `ic3_results/`.
+The terminal requests the key with hidden input; headless runs use the environment.

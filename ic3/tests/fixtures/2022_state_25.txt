@@ -1,0 +1,40 @@
+2022 INTERNET CRIME REPORT                                                                                                 25
+
+OVERALL STATE STATISTICS
+
+ Victim per State*
+  Rank             State             Victims                             Rank                   State                 Victims
+    1    California                  80,766                               30     Kentucky                             4,256
+    2    Florida                     42,792                               31     Oklahoma                             4,148
+    3    Texas                       38,661                               32     Iowa                                 2,959
+    4    New York                    25,112                               33     Arkansas                             2,887
+    5    Illinois                    14,786                               34     Puerto Rico                          2,720
+    6    Pennsylvania                14,714                               35     New Mexico                           2,589
+    7    Ohio                        13,659                               36     District of Columbia                 2,460
+    8    Michigan                    13,566                               37     Kansas                               2,399
+    9    Georgia                     13,415                               38     Delaware                             2,327
+   10    Washington                  12,432                               39     Mississippi                          2,043
+   11    Arizona                     12,112                               40     Idaho                                2,001
+   12    Virginia                    11,882                               41     Nebraska                             1,957
+   13    New Jersey                  11,793                               42     West Virginia                        1,846
+   14    Colorado                    11,683                               43     Hawaii                               1,703
+   15    Indiana                     11,682                               44     South Dakota                         1,691
+   16    Maryland                    11,644                               45     Alaska                               1,539
+   17    North Carolina              10,554                               46     Maine                                1,435
+   18    Nevada                        9,090                              47     New Hampshire                        1,416
+   19    Wisconsin                     7,863                              48     Montana                              1,170
+   20    South Carolina                7,861                              49     Rhode Island                         1,119
+   21    Massachusetts                 7,805                              50     Wyoming                                 863
+   22    Missouri                      7,560                              51     Vermont                                 707
+   23    Tennessee                     7,161                              52     North Dakota                            703
+   24    Minnesota                     5,845                              53     Guam                                    161
+   25    Oregon                        5,516                              54     Virgin Islands, U.S.                    158
+   26    Alabama                       4,893                              55     United States Minor Outlying            134
+                                                                                 Islands
+   27    Connecticut                   4,683                              56     American Samoa                           38
+   28    Louisiana                     4,335                              57     Northern Mariana Islands                 29
+   2 9    Utah                         4,325
+
+*Note: This information is based on the total number of complaints from each state, American Territory, and the
+District of Columbia when the complainant provided state information. Please see Appendix B for more information
+regarding IC3 data.

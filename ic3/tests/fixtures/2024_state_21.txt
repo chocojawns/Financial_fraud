@@ -1,0 +1,42 @@
+21                                                                                2024 IC3 ANNUAL REPORT
+
+OVERALL STATE STAT                           ISTICS          CONTINUED
+
+ LOSSES BY STATE*
+ Rank     State                           Loss              Rank     State                               Loss
+   1     California                 $2,539,041,635            30    Alabama                        $103,771,880
+   2     Texas                      $1,351,598,183            31    Puerto Rico                      $91,363,707
+   3     Florida                    $1,071,909,632            32    Louisiana                        $87,411,457
+   4     New York                     $903,975,003            33    Kansas                           $80,300,908
+   5     Illinois                     $479,054,271            34    New Mexico                       $76,621,670
+   6     New Jersey                   $434,856,424            35    Kentucky                         $73,919,940
+   7     Georgia                      $420,454,472            36    Iowa                             $72,860,333
+   8     Pennsylvania                 $400,082,312            37    Mississippi                      $65,613,936
+   9     Arizona                      $392,441,717            38    Idaho                            $63,035,342
+   10    Washington                   $368,203,209            39    Hawaii                           $55,180,901
+   11    Massachusetts                $338,872,378            40    New Hampshire                    $52,811,455
+   12    North Carolina               $324,287,947            41    Arkansas                         $51,714,039
+   13    Virginia                     $317,406,595            42    Nebraska                         $46,730,894
+   14    District of Columbia         $291,531,458            43    Wyoming                          $43,502,744
+   15    Ohio                         $278,038,028            44    Delaware                         $37,611,598
+   16    Nevada                       $268,769,310            45    Montana                          $31,603,407
+   17    Colorado                     $243,517,403            46    Maine                            $31,455,797
+   18    Michigan                     $241,737,979            47    Alaska                           $26,296,803
+   19    Maryland                     $238,976,904            48    South Dakota                     $24,957,446
+   20    Minnesota                    $203,352,530            49    West Virginia                    $24,196,661
+   21    Tennessee                    $190,271,310            50    Rhode Island                     $23,597,036
+   22    Missouri                     $183,751,987            51    North Dakota                     $21,831,953
+   23    Wisconsin                    $169,942,495            52    Vermont                          $11,285,112
+   24    South Carolina               $146,468,765            53    Guam                              $2,532,544
+   25    Oregon                       $144,160,344            54    Virgin Islands, U.S.              $1,441,830
+   26    Connecticut                  $143,884,002            55    U.S. Minor Outlying               $1,107,380
+                                                                    Islands
+   27    Utah                         $129,414,310            56    American Samoa                      $195,182
+   28    Indiana                      $125,093,323            57    Northern Mariana                    $121,874
+                                                                    Islands
+   29    Oklahoma                     $113,724,886
+
+
+ * Note: This information is based on the total losses from complaints in each state, American Territory, and the District
+ of Columbia for which the complainant provided state information. Please see Appendix C for more information
+ regarding IC3 data.

@@ -130,7 +130,7 @@ def parse_pages(pages, year, url, checksum):
     return rows
 
 
-def read_report(year, input_dir):
+def read_report(year, input_dir, include_states=False):
     local = input_dir / f'{year}_IC3Report.pdf'
     url = REPORTS[year]
     if local.exists():
@@ -142,7 +142,12 @@ def read_report(year, input_dir):
     if not data.startswith(b'%PDF'):
         raise ValueError(f'{year}: response is not a PDF')
     pages = [page.extract_text(extraction_mode='layout') or '' for page in PdfReader(BytesIO(data)).pages]
-    return parse_pages(pages, year, url, hashlib.sha256(data).hexdigest())
+    checksum = hashlib.sha256(data).hexdigest()
+    categories = parse_pages(pages, year, url, checksum)
+    if include_states:
+        from ic3_states import parse_state_pages
+        return categories, parse_state_pages(pages, year, url, checksum)
+    return categories
 
 
 def validate(frame):
@@ -194,11 +199,19 @@ def validate(frame):
 
 
 def load(input_dir):
-    reviewed = input_dir / 'category_data.csv'
-    if reviewed.exists():
-        return validate(pd.read_csv(reviewed)), 'user-supplied source-audited CSV; source values still require review'
-    rows = []
+    # Read each PDF once. Both category and geography tables share its checksum.
+    rows, states = [], []
     for year in YEARS:
         print(f'Reading official IC3 {year} report...', flush=True)
-        rows.extend(read_report(year, input_dir))
-    return validate(pd.DataFrame(rows)), 'automatic extraction from official report PDFs; table lines retained for audit'
+        categories, state_rows = read_report(year, input_dir, include_states=True)
+        rows.extend(categories)
+        states.extend(state_rows)
+    reviewed = input_dir / 'category_data.csv'
+    if reviewed.exists():
+        categories = validate(pd.read_csv(reviewed))
+        method = 'user-supplied source-audited category CSV; state tables from annual PDFs'
+    else:
+        categories = validate(pd.DataFrame(rows))
+        method = 'extraction from annual report PDFs; table lines retained for audit'
+    from ic3_states import state_metrics
+    return categories, state_metrics(pd.DataFrame(states)), method

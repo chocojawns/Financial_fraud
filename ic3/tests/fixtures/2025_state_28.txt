@@ -1,0 +1,40 @@
+28                                                               FEDERAL BUREAU OF INVESTIGATION
+
+ States by Complaint Count
+Rank    State                 Complaints                  State                                 Complaints
+   1    California                116,414             30  Kentucky                                     9,414
+   2    Texas                       97,912            31  Louisiana                                    8,623
+   3    Florida                     71,843            32  Kansas                                       7,927
+   4    New York                    45,255            33  Arkansas                                     6,161
+   5    Illinois                    32,977            34  New Mexico                                   5,688
+   6    Pennsylvania                31,154            35  Iowa                                         5,436
+   7    Arizona                     28,868            36  Mississippi                                  5,084
+   8    Ohio                        27,626            37  Idaho                                        4,479
+   9    North Carolina              25,940            38  New Hampshire                                4,374
+  10    Georgia                     25,936            39  West Virginia                                4,209
+  11    Washington                  25,619            40  Puerto Rico                                  4,108
+  12    Virginia                    25,314            41  Nebraska                                     3,724
+  13    Massachusetts               22,936            42  Hawaii                                       3,328
+  14    Michigan                    22,191            43  Alaska                                       3,202
+  15    Indiana                     20,777            44  District of Columbia                         3,113
+  16    New Jersey                  20,648            45  Delaware                                     3,089
+  17    Maryland                    19,430            46  Maine                                        2,888
+  18    Colorado                    18,847            47  Rhode Island                                 2,700
+  19    Wisconsin                   16,680            48  Montana                                      2,618
+  20    Tennessee                   16,261            49  South Dakota                                 2,514
+  21    South Carolina              14,699            50  Vermont                                      1,580
+  22    Missouri                    14,087            51  Wyoming                                      1,552
+  23    Minnesota                   13,595            52  North Dakota                                 1,418
+  24    Nevada                      13,366            53  United States Minor Outlying                   211
+                                                          Islands
+  25    Oregon                      12,477            54  American Samoa                                 188
+  26    Oklahoma                    11,964            55  Guam                                           171
+  27    Alabama                      9,936            56  Virgin Islands, U.S.                           125
+  28    Utah                         9,903            57  Northern Mariana Islands                         30
+  29    Connecticut                  9,714
+
+Please see Appendix B and C for additional information related to IC3 complaint data, crime types, and descriptors.
+
+
+
+

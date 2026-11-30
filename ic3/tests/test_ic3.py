@@ -27,6 +27,20 @@ def synthetic_data():
     return pd.DataFrame(rows)
 
 
+def synthetic_states():
+    from ic3_states import STATE_NAMES, OTHER_LOCATIONS, state_metrics
+    rows = []
+    for n, name in enumerate(STATE_NAMES + OTHER_LOCATIONS):
+        for year in YEARS:
+            rows.append({'year': year, 'state': name, 'geography_type': 'state' if name in STATE_NAMES else 'district' if name == 'District of Columbia' else 'territory',
+                         'reported_count': 100 + n + year - 2021,
+                         'reported_loss_usd': 10000 + n * 100 + (year - 2021) * 100,
+                         'count_unit': 'reported_complaints', 'source_count_label': 'SYNTHETIC',
+                         'count_page': 1, 'loss_page': 1, 'count_evidence': 'SYNTHETIC', 'loss_evidence': 'SYNTHETIC',
+                         'source_url': 'https://example.invalid/synthetic', 'source_sha256': 'synthetic'})
+    return state_metrics(pd.DataFrame(rows))
+
+
 class IC3Tests(unittest.TestCase):
     def test_official_table_layouts_pair_every_row_and_separate_descriptors(self):
         from ic3_data import parse_pages
@@ -172,8 +186,8 @@ class IC3Tests(unittest.TestCase):
     def test_complete_workflow_creates_report_and_all_graphs_from_synthetic_fixture(self):
         with tempfile.TemporaryDirectory() as folder, \
              patch('ic3_analysis.ROOT', Path(folder)), \
-             patch('ic3_analysis.load', return_value=(validate(synthetic_data()), 'SYNTHETIC TEST ONLY')), \
-             patch('builtins.print'):
+             patch('ic3_analysis.load', return_value=(validate(synthetic_data()), synthetic_states(), 'SYNTHETIC TEST ONLY')), \
+             patch('builtins.print'), patch('ic3_analysis.analyze_with_openai'):
             self.assertEqual(main(), 0)
             output = next((Path(folder) / 'ic3_results').iterdir())
             self.assertTrue((output / 'ANALYSIS.md').exists())
@@ -185,7 +199,7 @@ class IC3Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, \
              patch('ic3_analysis.ROOT', Path(folder)), \
              patch('ic3_analysis.load', side_effect=ValueError('Source data unavailable')), \
-             patch('builtins.print'):
+             patch('builtins.print'), patch('ic3_analysis.analyze_with_openai'):
             self.assertEqual(main(), 1)
             output = next((Path(folder) / 'ic3_results').iterdir())
             self.assertTrue((output / 'RUN_STATUS.md').exists())
@@ -198,8 +212,8 @@ class IC3Tests(unittest.TestCase):
         frame.loc[frame.year >= 2024, 'count_unit'] = 'reported_complaints'
         with tempfile.TemporaryDirectory() as folder, \
              patch('ic3_analysis.ROOT', Path(folder)), \
-             patch('ic3_analysis.load', return_value=(validate(frame), 'SYNTHETIC TEST ONLY')), \
-             patch('builtins.print'):
+             patch('ic3_analysis.load', return_value=(validate(frame), synthetic_states(), 'SYNTHETIC TEST ONLY')), \
+             patch('builtins.print'), patch('ic3_analysis.analyze_with_openai'):
             self.assertEqual(main(), 0)
             output = next((Path(folder) / 'ic3_results').iterdir())
             self.assertTrue((output / '03_loss_trends.png').exists())

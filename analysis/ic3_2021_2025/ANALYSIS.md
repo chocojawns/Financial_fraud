@@ -3,7 +3,7 @@
 ## Scope and provenance
 
 Years: 2021–2025; latest cross-section: 2025.
-Source method: automatic extraction from official report PDFs; table lines retained for audit. Each observation retains source URL, PDF page,
+Source method: extraction from annual report PDFs; table lines retained for audit. Each observation retains source URL, PDF page,
 source-table line, and report checksum. Category names are preserved except
 explicit formatting aliases. This is **IC3 crime-category data**, not a complete
 measure of fraud, all victims, S&P 500 losses, or the criminal economy.
@@ -180,6 +180,11 @@ the intervention is evaluated. Clustering itself is not a fraud-prevention solut
 
 `normalized_data.csv` includes source evidence; `metrics.csv` includes calculations;
 `category_trends.csv`, rankings, cluster assignments, seed diagnostics, sensitivity,
-and excluded rows accompany this report. Graphs have PNG and SVG copies. No LLM
-or API key is used. For full definitions and caveats, read the original linked
+and excluded rows accompany this report. Graphs have PNG and SVG copies.
+State tables, metrics, rankings and three additional graphs are in `states/`.
+`research_data.json` combines categories, descriptors, states, calculated metrics,
+clustering diagnostics, and limitations. State and category margins cannot reveal
+state-by-crime patterns. State totals are not population risk rates.
+If supplied with an OpenAI key, the program also saves `AI_ANALYSIS_DRAFT.md`;
+that optional interpretation requires human review and does not compute the math. For full definitions and caveats, read the original linked
 IC3 annual report pages and notes before using these findings for a grade.

@@ -1,0 +1,38 @@
+2021 INTERNET CRIME REPORT                                                                                                 27
+
+Overall State Statistics continued
+
+ Total Victim Losses by State*
+  Rank             State                  Loss                     Rank                  State                     Loss
+    1    California               $1,227,989,139                    30     Louisiana                         $38,783,908
+    2    Texas                       $606,179,646                   31     Kentucky                          $37,953,949
+    3    New York                    $559,965,598                   32     Iowa                              $33,821,569
+    4    Florida                     $528,573,929                   33     Kansas                            $26,031,546
+    5    Pennsylvania                $206,982,032                   34     North Dakota                      $21,246,355
+    6    New Jersey                  $203,510,341                   35     Mississippi                       $20,578,948
+    7    Illinois                    $184,860,704                   36     District of Columbia              $20,096,921
+    8    Michigan                    $181,622,993                   37     Nebraska                          $19,743,241
+    9    Virginia                    $172,767,012                   38     Hawaii                            $18,964,018
+   10    Washington                  $157,454,331                   39     South Dakota                      $18,131,095
+   11    Massachusetts               $150,384,982                   40     Idaho                             $17,682,386
+   12    Georgia                     $143,998,767                   41     Arkansas                          $15,302,829
+   13    Ohio                        $133,666,156                   42     New Hampshire                     $15,302,618
+   14    Colorado                    $130,631,286                   43     Delaware                          $15,041,717
+   15    Arizona                     $124,158,717                   44     Puerto Rico                       $14,650,062
+   16    Tennessee                   $103,960,100                   45     Alaska                            $13,070,648
+   17    Maryland                     $99,110,757                   46     New Mexico                        $12,761,850
+   18    North Carolina               $91,416,226                   47     Rhode Island                      $11,191,079
+   19    Nevada                       $83,712,410                   48     Wyoming                           $10,249,609
+   20    Minnesota                    $82,535,103                   49     Montana                           $10,107,283
+   21    Oregon                       $75,739,646                   50     Vermont                             $9,826,787
+   22    Connecticut                  $72,476,672                   51     West Virginia                       $9,453,607
+   23    Utah                         $65,131,003                   52     Maine                               $7,261,234
+   24    Indiana                      $60,524,818                   53     Guam                                $2,168,956
+   25    Missouri                     $53,797,188                   54     Virgin Islands, U.S.                  $895,946
+   26    Wisconsin                    $51,816,862                   55     Northern Mariana Islands              $705,244
+   27    Oklahoma                     $50,196,339                   56     U.S. Minor Outlying Islands           $403,844
+   28    Alabama                      $49,522,904                   57     American Samoa                        $177,533
+   29    South Carolina               $42,768,322
+
+ *Note: This information is based on the total number of complaints from each state, American Territory, and the District of
+  Columbia when the complainant provided state information. Please see Appendix B for more information regarding IC3 data.

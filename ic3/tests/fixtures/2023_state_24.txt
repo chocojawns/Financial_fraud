@@ -1,0 +1,42 @@
+24                                                                     FEDERAL BUREAU OF INVESTIGATION
+
+OVERALL STATE STATISTICS
+
+ Complaints per State*
+  Rank             State          Complaints                           Rank                   State               Complaints
+    1    California                  77,271                             30     Louisiana                              4,890
+    2    Texas                       47,305                             31     Kentucky                               4,641
+    3    Florida                     41,061                             32     District of Columbia                   3,769
+    4    New York                    26,948                             33     Iowa                                   3,723
+    5    Ohio                        17,864                             34     Arkansas                               3,220
+    6    Arizona                     16,584                             35     Mississippi                            2,983
+    7    Pennsylvania                16,407                             36     New Mexico                             2,944
+    8    Illinois                    15,783                             37     Kansas                                 2,894
+    9    Michigan                    14,784                             38     Delaware                               2,687
+   10    Washington                  14,600                             39     Puerto Rico                            2,678
+   11    Georgia                     13,917                             40     West Virginia                          2,365
+   12    Virginia                    12,711                             41     Alaska                                 2,338
+   13    North Carolina              12,282                             42     Idaho                                  2,240
+   14    New Jersey                  12,253                             43     Nebraska                               2,195
+   15    Colorado                    11,475                             44     Hawaii                                 1,954
+   16    Indiana                     11,097                             45     South Dakota                           1,688
+   17    Massachusetts                9,915                             46     New Hampshire                          1,650
+   18    Nevada                       9,893                             47     Maine                                  1,626
+   19    South Carolina               9,736                             48     Montana                                1,571
+   20    Maryland                     9,717                             49     Rhode Island                           1,425
+   21    Tennessee                    8,484                             50     Wyoming                                  828
+   22    Missouri                     8,108                             51     North Dakota                             764
+   23    Wisconsin                    7,683                             52     Vermont                                  698
+   24    Minnesota                    7,049                             53     U.S. Minor Outlying Islands              145
+   25    Oregon                       6,724                             54     Virgin Islands, U.S.                     126
+   26    Alabama                      5,763                             55     Guam                                      90
+   27    Connecticut                  5,216                             56     American Samoa                            33
+   28    Utah                         5,061                             57     Northern Mariana Islands                  16
+   29    Oklahoma                     4,987
+
+*Note: This information is based on the total number of complaints from each state, American Territory, and the
+District of Columbia when the complainant provided state information. Please see Appendix B for more information
+regarding IC3 data.
+
+
+

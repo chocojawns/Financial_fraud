@@ -1,4 +1,4 @@
-"""IC3 crime-category research. Run without arguments or API keys."""
+"""IC3 categories and states. Run without arguments; OpenAI commentary is optional."""
 import json
 import os
 from datetime import datetime
@@ -19,6 +19,8 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from ic3_data import YEARS, load
+from ic3_states import save_state_outputs
+from ic3_ai import save_research_json, analyze_with_openai
 
 ROOT = Path(__file__).resolve().parent
 SEEDS = [11, 23, 42, 67, 101]
@@ -580,8 +582,13 @@ the intervention is evaluated. Clustering itself is not a fraud-prevention solut
 
 `normalized_data.csv` includes source evidence; `metrics.csv` includes calculations;
 `category_trends.csv`, rankings, cluster assignments, seed diagnostics, sensitivity,
-and excluded rows accompany this report. Graphs have PNG and SVG copies. No LLM
-or API key is used. For full definitions and caveats, read the original linked
+and excluded rows accompany this report. Graphs have PNG and SVG copies.
+State tables, metrics, rankings and three additional graphs are in `states/`.
+`research_data.json` combines categories, descriptors, states, calculated metrics,
+clustering diagnostics, and limitations. State and category margins cannot reveal
+state-by-crime patterns. State totals are not population risk rates.
+If supplied with an OpenAI key, the program also saves `AI_ANALYSIS_DRAFT.md`;
+that optional interpretation requires human review and does not compute the math. For full definitions and caveats, read the original linked
 IC3 annual report pages and notes before using these findings for a grade.
 '''
     (folder / 'ANALYSIS.md').write_text(report, encoding='utf-8')
@@ -625,7 +632,8 @@ def main():
     try:
         # 1. Read the five reports and check the source data.
         print("Step 1 of 6: Read and check the IC3 data.")
-        data, source_method = load(ROOT / "ic3" / "input")
+        data, states, source_method = load(ROOT / "ic3" / "input")
+        descriptors = pd.DataFrame()
         # Technology descriptors overlap crime types; never rank or cluster together.
         if "record_type" in data:
             descriptors = data[data["record_type"] == "descriptor"].copy()
@@ -656,11 +664,15 @@ def main():
         print("Step 5 of 6: Save tables and draw graphs.")
         save_results(data, trends, latest, clustered, scores, profiles, method, folder)
         plot_outputs(data, latest, clustered, scores, folder, method["selected_k"])
+        save_state_outputs(states, folder / "states")
+        bundle = save_research_json(folder, data, descriptors, states, trends, profiles, method)
 
         # 6. Explain the results and their limitations.
         print("Step 6 of 6: Write the analysis report.")
         write_report(folder, data, latest, trends, profiles, method, source_method)
+        analyze_with_openai(bundle, folder)
         print("Read:", folder / "ANALYSIS.md")
+        print("Combined data:", folder / "research_data.json")
         return 0
 
     except Exception as error:

@@ -117,3 +117,48 @@ Run `python ic3_analysis.py` from the repository. No arguments or API key.
 Place the five annual PDFs in `ic3/input/` to use your local copies; otherwise the
 program requests them from IC3. New runs go to `ic3_results/`. This published
 analysis was run in the cloud using the supplied PDFs, not a new Debian scan.
+
+## Added: all-state panel and OpenAI integration
+
+[State findings and graphs](states/README.md) cover the same 2021–2025 years:
+**250 state-year observations** plus **35 DC/territory observations**. The 50 states
+are ranked separately. California, Texas, and Florida have the largest 2025
+reported loss totals: $3.675 billion, $1.826 billion, and $1.596 billion.
+These are totals, not population-adjusted measures of individual risk.
+
+[research_data.json](research_data.json) contains the category data, descriptors,
+state data, calculated trends, clustering diagnostics, and limitations. National
+category and geographic margins remain separate: there is no state-by-crime table.
+Geographic records include source pages, evidence lines, and report checksums.
+US state totals need not equal the overall IC3 figures, which can include other
+geographies and reports without usable location information.
+
+The current program can send one request to OpenAI after calculation. It asks for
+a business interpretation grounded in the JSON, with evidence IDs and proposed
+controls distinguished from measured effects. API commentary is saved as a draft
+for human review. This published run used no API key and contains no live model
+analysis; see [AI_STATUS.md](AI_STATUS.md). The API path was tested with mocks.
+
+On Debian, activate your virtual environment, update requirements, then run:
+
+```bash
+git pull origin main
+python -m pip install -r requirements-ic3.txt
+python ic3_analysis.py
+```
+
+Enter your OpenAI API key at the hidden prompt, or set `OPENAI_API_KEY` in the
+process environment for unattended operation. Press Enter at the prompt to skip.
+No API key is saved or committed. API usage requires API billing. The optional
+`OPENAI_MODEL` setting defaults to `gpt-5-mini`.
+
+
+To analyze the existing combined JSON **without rescanning**, run:
+
+```bash
+python ic3_ai.py
+```
+
+This uses your latest local combined dataset, or the published combined JSON if
+there is no local run. It saves a fresh AI output folder under `ic3_results/`.
+The terminal requests the key with hidden input; headless runs use the environment.

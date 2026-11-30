@@ -1,0 +1,38 @@
+26                                                                      FEDERAL BUREAU OF INVESTIGATION
+
+Overall State Statistics
+
+ Victim per State*
+  Rank              State             Victims                              Rank                   State                 Victims
+    1    California                   67,095                                30     Louisiana                             4,248
+    2    Florida                      45,855                                31     Utah                                  4,242
+    3    Texas                        41,148                                32     Oklahoma                              4,156
+    4    New York                     29,065                                33     Arkansas                              2,745
+    5    Illinois                     17,999                                34     Kansas                                2,693
+    6    Nevada                       17,706                                35     New Mexico                            2,644
+    7    Ohio                         17,510                                36     Nebraska                              2,407
+    8    Pennsylvania                 17,262                                37     Mississippi                           2,170
+    9    Washington                   13,903                                38     West Virginia                         2,135
+   10    New Jersey                   12,817                                39     Delaware                              2,132
+   11    Arizona                      12,375                                40     District of Columbia                  2,103
+   12    Virginia                     11,785                                41     Puerto Rico                           1,923
+   13    Georgia                      11,776                                42     Idaho                                 1,882
+   14    Maryland                     11,693                                43     Alaska                                1,787
+   15    Indiana                      11,399                                44     Hawaii                                1,615
+   16    Michigan                     10,930                                45     New Hampshire                         1,487
+   17    Colorado                     10,537                                46     Maine                                 1,402
+   18    North Carolina               10,363                                47     Rhode Island                          1,205
+   19    Missouri                      9,692                                48     Montana                               1,188
+   20    Massachusetts                 9,174                                49     South Dakota                            951
+   21    Iowa                          8,853                                50     Wyoming                                 735
+   22    Wisconsin                     8,646                                51     Vermont                                 715
+   23    Kentucky                      7,148                                52     North Dakota                            670
+   24    Tennessee                     7,129                                53     Virgin Islands, U.S.                    100
+   25    Oregon                        5,954                                54     U.S. Minor Outlying Islands               93
+   26    Minnesota                     5,844                                55     Guam                                      64
+   27    South Carolina                5,426                                56     Northern Mariana Islands                  29
+   28    Alabama                       5,347                                57     American Samoa                            25
+   2 9    Connecticut                  4,524
+
+*Note: This information is based on the total number of complaints from each state, American Territory, and the District of
+Columbia when the complainant provided state information. Please see Appendix B for more information regarding IC3 data.

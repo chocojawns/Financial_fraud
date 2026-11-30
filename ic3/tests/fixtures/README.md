@@ -10,3 +10,7 @@ Uploaded PDF checksums are retained in
 `analysis/ic3_2021_2025/uploaded_source_manifest.json`.
 Fixtures test actual layout failures; provenance in published observations uses
 original report page numbers rather than positions within these fixture files.
+
+State fixtures retain the overall count/loss tables: 2021 pp.26–27, 2022 pp.25–26,
+2023 pp.24–25, 2024 pp.20–21, and 2025 pp.28–29. The actual PDFs are still used
+for end-to-end extraction; fixture page indices differ from original page indices.

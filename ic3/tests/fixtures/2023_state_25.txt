@@ -1,0 +1,42 @@
+2023 INTERNET CRIME REPORT                                                                                                   25
+
+OVERALL STATE STATISTICS continued
+
+ Losses by State*
+  Rank             State                  Loss                   Rank                  State                       Loss
+    1    California               $2,159,454,513                  30    Louisiana                               $78,286,085
+    2    Texas                    $1,021,547,286                  31    Oklahoma                                $66,967,060
+    3    Florida                     $874,725,493                 32    Iowa                                   $59,829,482
+    4    New York                   $749,955,480                  33    Hawaii                                  $51,722,052
+    5    New Jersey                 $441,151,263                  34    Idaho                                   $50,631,580
+    6    Pennsylvania               $360,334,651                  35    Kentucky                                $48,746,051
+    7    Illinois                   $335,764,223                  36    Arkansas                               $46,585,087
+    8    Arizona                     $324,352,644                 37    District of Columbia                    $46,142,350
+    9    Georgia                    $301,001,997                  38    Montana                                $45,554,368
+   10    Washington                  $288,691,091                 39    New Mexico                             $45,127,386
+   11    Virginia                    $265,073,590                 40    Nebraska                               $40,581,244
+   12    Massachusetts               $235,890,173                 41    South Dakota                           $35,855,494
+   13    North Carolina              $234,972,238                 42    Delaware                               $35,376,770
+   14    Maryland                    $221,520,527                 43    Mississippi                            $32,144,078
+   15    Michigan                    $203,445,988                 44    Alaska                                 $31,771,278
+   16    Nevada                      $200,995,121                 45    Rhode Island                           $31,586,831
+   17    Ohio                        $197,365,326                 46    Puerto Rico                            $30,102,231
+   18    Minnesota                   $193,949,414                 47    New Hampshire                          $27,178,268
+   19    Colorado                    $187,621,731                 48    West Virginia                          $21,445,942
+   20    Indiana                     $162,259,036                 49    Maine                                  $18,968,567
+   21    Tennessee                   $161,195,036                 50    Wyoming                                $13,746,109
+   22    Oregon                     $136,052,036                  51    North Dakota                           $13,532,443
+   23    Utah                       $132,257,035                  52    Vermont                                 $ 8,818,181
+   24    Missouri                    $123,405,404                 53    U.S. Minor Outlying Islands             $3,588,797
+   25    Connecticut                 $120,767,349                 54    Virgin Islands, U.S.                     $2,637,004
+   26    South Carolina              $119,950,630                 55    Guam                                        $747,876
+   27    Alabama                        $96,479,649               56    American Samoa                             $327,467
+   28    Kansas                         $94,158,337               57    Northern Mariana Islands                       $25,917
+   29    Wisconsin                      $92,084,459
+ *Note: This information is based on the total number of complaints from each state, American Territory, and the
+ District of Columbia when the complainant provided state information. Please see Appendix B for more information
+ regarding IC3 data.
+
+
+
+

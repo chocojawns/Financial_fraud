@@ -1,0 +1,37 @@
+29                                                                          202 5 IC3 ANNUAL REPORT
+
+ States by Complaint Loss
+ Rank     State                       Loss                   State                              Loss
+   1    California              $3,674,716,305          30  Oklahoma                      $131,921,776
+   2    Texas                   $1,825,636,181          31  Kentucky                      $119,685,861
+   3    Florida                 $1,596,138,595          32  Hawaii                        $106,447,375
+   4    New York                $1,226,307,877          33  Louisiana                     $105,440,238
+   5    New Jersey                $660,411,901          34  Arkansas                      $102,541,947
+   6    Arizona                   $630,700,609          35  District of Columbia           $97,368,097
+   7    Pennsylvania              $537,787,231          36  Iowa                           $95,520,131
+   8    Illinois                  $535,255,201          37  West Virginia                  $92,648,544
+   9    Georgia                   $534,581,965          38  Idaho                          $88,725,284
+  10    Virginia                  $476,120,025          39  New Mexico                     $85,571,285
+  11    Washington                $458,165,375          40  Mississippi                    $77,360,761
+  12    North Carolina            $431,561,716          41  Rhode Island                   $71,960,439
+  13    Ohio                      $421,289,526          42  Nebraska                       $71,844,724
+  14    Massachusetts             $410,924,066          43  Delaware                       $62,012,494
+  15    Maryland                  $390,242,821          44  New Hampshire                  $59,283,023
+  16    Michigan                  $381,068,131          45  Maine                          $56,536,020
+  17    Colorado                  $355,049,719          46  Montana                        $53,192,859
+  18    Nevada                    $302,235,247          47  South Dakota                   $51,452,806
+  19    Tennessee                 $269,214,519          48  Puerto Rico                    $44,266,380
+  20    South Carolina            $264,083,026          49  Alaska                         $39,972,438
+  21    Minnesota                 $248,892,986          50  North Dakota                   $37,865,442
+  22    Missouri                  $233,933,401          51  Vermont                        $26,567,033
+  23    Indiana                   $233,016,771          52  Wyoming                        $25,826,205
+  24    Connecticut               $219,500,212          53  United States Minor              $3,486,871
+                                                            Outlying Islands
+  25    Utah                      $195,417,205          54  Virgin Islands, U.S.             $2,448,598
+  26    Wisconsin                 $194,227,722          55  Guam                             $1,416,690
+  27    Oregon                    $193,196,479          56  Northern Mariana                   $290,585
+                                                            Islands
+  28    Alabama                   $167,212,658          57  American Samoa                     $172,395
+  29    Kansas                    $147,337,101
+
+  Please see Appendix B and C for additional information related to IC3 complaint data, crime types, and descriptors.
