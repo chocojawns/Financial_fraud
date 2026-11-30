@@ -30,6 +30,12 @@ def parse_pages(pages, year, url, checksum):
     raw_names = {}
     for page_no, text in enumerate(pages, 1):
         compact = re.sub(r'\s+', ' ', text)
+        # A contents page lists these same table titles and page numbers. Those
+        # page references are not observations and must never enter either table.
+        leaders = re.findall(r'\.{3,}\s*\d+', text)
+        if (re.search(r'^\s*(?:table\s+of\s+)?contents\b', text, re.I | re.M)
+                or len(leaders) >= 2):
+            continue
         if not re.search(rf'\b{year}\s+Crime\s+Types?\b', compact, re.I):
             continue
         if re.search(r'crime types?.{0,35}(?:comparison|three.year)', compact, re.I):
@@ -40,6 +46,8 @@ def parse_pages(pages, year, url, checksum):
         loss_page = bool(re.search(r'by\s+loss|loss\s+amount', compact, re.I))
         for line in text.splitlines():
             line = re.sub(r'\s+', ' ', line.replace('*', '')).strip()
+            if re.search(r'\.{3,}', line):
+                continue
             if re.search(r'internet crime complaint center|federal bureau|annual report|www\.|https?:|ic3\.gov', line, re.I):
                 continue
             for match in PAIR.finditer(line):

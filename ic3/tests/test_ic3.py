@@ -44,6 +44,29 @@ class IC3Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_pages(['2025 Crime Types No readable table'], 2025, 'url', 'hash')
 
+    def test_contents_page_references_are_not_crime_observations(self):
+        contents = ('CONTENTS\n2024 Crime Types By Victim Count ........ 10\n'
+                    '2024 Crime Types By Loss Amount ........ 11\n'
+                    'OVERALL STATE STATISTICS ........................ 15\n'
+                    'OVERALL STATE STATISTICS ........................ 18')
+        table = ['2024 Crime Types', 'By Victim Count By Loss Amount']
+        for i in range(12):
+            name = f'Test Type {chr(65+i)}'
+            table.append(f'{name} {100+i:,} {name} ${1000+i:,}')
+        rows = parse_pages(['Cover', contents, '\n'.join(table)], 2024, 'url', 'hash')
+        self.assertEqual(len(rows), 12)
+        self.assertTrue(all(r['count_page'] == 3 for r in rows))
+        self.assertFalse(any('STATE STATISTICS' in r['category'] for r in rows))
+
+    def test_real_conflicting_values_still_fail(self):
+        table = ['2024 Crime Types', 'By Victim Count By Loss Amount']
+        for i in range(12):
+            name = f'Test Type {chr(65+i)}'
+            table.append(f'{name} {100+i:,} {name} ${1000+i:,}')
+        conflicting = '\n'.join(table).replace('Test Type A 100 ', 'Test Type A 999 ')
+        with self.assertRaisesRegex(ValueError, 'conflicting table entries'):
+            parse_pages(['\n'.join(table), conflicting], 2024, 'url', 'hash')
+
     def test_validation_rejects_duplicates_missing_years_and_nonfinite(self):
         data = synthetic_data()
         validate(data)
