@@ -6,101 +6,88 @@ pages are answers to questions, not extra stories to introduce unprompted.
 
 ## Opening: about 45 seconds
 
-> I began with a broad question about fraud's economic importance. EDGAR did not
-> give me a consistent company-level fraud-cost measure. I moved to IC3 because
-> its annual reports provide explicit complaint counts and reported loss amounts.
-> My question now is what changed in those measures, rather than assuming that
-> technology or any other factor caused the change. The main result is that
-> complaint volume can give a very different signal from financial harm.
+> This is an analysis of fraud complaints collected by the FBI's Internet Crime
+> Complaint Center. I want to explain the reported financial harm, how it changes,
+> and how the fraud methods connect to business activities. I focus on investment
+> fraud, business email compromise, and phishing/spoofing. The figures measure
+> reported victim losses; my business examples explain exposure rather than
+> claiming those dollar totals belong to specific industries.
 
-Do not introduce the professor's revenue-ranking statement as a verified fact.
-If asked, say it motivated the research but these data cannot test that ranking.
+The project began with fraud's economic importance. The revenue-ranking claim
+is not a verified finding and is not the current research question.
 
-## Page 1: define the actual question
+## Page 1: define the scope
 
-> I collected five annual reports, 2021 through 2025. For the clearest comparison
-> I focus on 2024–2025 and three categories: investment, business email compromise,
-> and phishing/spoofing as a high-volume comparator. These illustrate capital-related
-> deception, business payment deception, and high-volume messages. They are a
-> purposive exploratory selection, not a representative sample of all fraud.
+> Investment fraud means deceptive investment offers, not a company called
+> Investment or a legitimate firm's investing activity. BEC concerns payment
+> deception. Phishing/spoofing concerns impersonation and requests for personal,
+> financial or login information. These are fraud methods, not industries.
 
-The observational unit is a category-year aggregate. There are six core rows:
-three categories in each of two years. Those rows summarize many complaints;
-they are not six individual fraud events. The whole project retains 135 main
-category-year observations across changing annual taxonomies.
+We retain 2021–2025 reports and use 2024–2025 for the principal comparison. The
+three examples are purposive, not a representative sample of all fraud.
 
-## Page 2: explain the program in ordinary language
+## Page 2: explain source and measurement
 
-> The program reads the table text, keeps the full category name, pairs the count
-> and dollar value by name, and retains the original PDF page, evidence line,
-> URL, and checksum. It separates overlapping descriptors such as AI and crypto.
-> Then Python calculates changes and loss per complaint. I checked the 12 focal
-> count/loss values against a separate comparison table in the 2025 report.
+> Python pairs category counts and reported losses, preserves PDF pages and
+> checksums, separates overlapping descriptors, and calculates changes. The
+> twelve focal count/loss values match a separate source table. Loss per complaint
+> is total reported loss divided by all category complaints, not median loss,
+> loss per transaction, or an individual business's probability of being defrauded.
 
-A material source detail belongs in the presentation: early reports allow
-multiple crime types per complaint, later reports specify one. That is why I do
-not treat five-year category growth as a perfectly like-for-like incidence rate.
-The notes establish different descriptions, not the precise effective date or
-size of the effect. The 2024–2025 comparison reduces this particular concern;
-it does not remove reporting bias or guarantee unchanged underlying coverage.
+Direct and indirect impact must stay separate. A firm may lose money directly,
+or a customer may be the victim while a firm's brand or payment process is used.
+Investigation time, reimbursement, disruption and trust effects are possible
+business-cost channels; these tables do not quantify them.
 
-## Page 3: give one memorable comparison
+Early reports permit multiple crime types per complaint; later ones specify one.
+The recent comparison reduces that concern but does not remove reporting bias.
+
+## Page 3: explain the financial contrast
 
 > In 2025 BEC has 24,768 complaints and $3.047 billion in reported losses.
-> Phishing/spoofing has 191,561 complaints and $215.843 million in reported losses.
-> Phishing has about 7.7 times the complaints, but BEC has about 14.1 times the
-> dollars. Therefore, ranking categories by complaint volume gives a different
-> result from ranking them by financial harm.
+> Phishing/spoofing has 191,561 complaints and $215.843 million in losses.
+> Phishing has about 7.7 times as many complaints, but BEC has about 14.1 times
+> the dollars. Counting complaints alone misses this difference in financial harm.
 
-Those are differently defined crime categories, so do not describe the ratios
-as an individual attack's relative probability or causal effect. They compare
-source-table aggregates. Phishing can also facilitate another crime; single
-recorded crime type does not imply independent underlying mechanisms.
+Do not call the BEC total corporate losses: the definition includes individuals.
+Do not call the investment-fraud total losses sustained by legitimate investment
+companies. These comparisons describe category aggregates, not industries.
 
-## Page 4: explain the result rather than reading percentages
+## Page 4: distinguish frequency from loss severity
 
-> Investment losses rose by $2.078 billion from 2024 to 2025. Complaints rose 52.3%,
-> while loss per complaint fell 13.6%. BEC shows the same directional pattern:
-> more complaints, lower dollars per complaint, and higher total reported losses.
-> Phishing/spoofing goes the other way: slightly fewer complaints, much more
-> money reported lost. A count-only description would miss that difference.
+> Investment-fraud complaints rose 52.3% from 2024 to 2025, while loss per complaint
+> fell 13.6%; total reported losses rose 31.6%, or about $2.078 billion. BEC shows
+> the same directions. Phishing/spoofing shows a different pattern: complaints
+> fell slightly while losses rose sharply.
 
-The equation is an accounting identity, not a newly discovered law:
+The identity is total loss = complaint count × loss/complaint. It explains the
+arithmetic, not causes. We have no case-level distribution to distinguish large
+outliers, changing case mix, reporting changes, or other explanations.
 
-`total loss = complaint count × (total loss / complaint count)`
+## Page 5: connect methods to business types carefully
 
-The empirical contribution is documenting the different directions and magnitudes.
-A falling loss/complaint ratio could reflect a different case mix, many zero-loss
-reports, or reporting changes. Aggregate tables cannot establish which one applies.
-Do not describe every increase as worse controls or every decrease as better controls.
+> BEC exposes payment processes, including supplier payments and changes to bank
+> details. Wholesalers, construction firms and professional-service firms are
+> examples of businesses using those processes. Investment fraud directly harms
+> investors and can involve impersonation of legitimate financial brands.
+> Phishing/spoofing exposes account access and brand identity across many businesses.
 
-## Page 5: separate evidence levels
+The examples are our mechanism-based illustrations, grounded in the FBI's
+fraud definitions. They are not observed sector victim counts or loss rankings.
+The source definitions are retained in the 2025 PDF excerpts, pp.59–60.
 
-> There are three levels of evidence. First, our calculated patterns. Second,
-> contemporary context documented in the reports. Third, hypotheses that the
-> aggregate data cannot test. The 2025 report discusses AI-assisted deception;
-> it does not prove AI caused the increase we measured. It also documents a
-> process for freezing fraudulent transfers. That connects the study to business
-> measurement: count, money lost, response time, money returned, and control costs
-> are separate outcomes.
+## Page 6: state the conclusion and the remaining question
 
-Avoid a technology thesis or a list of unrelated headlines. Use at most one
-context example if time is short. These are events/documentation from the study
-period, not a live review of November 2026 news. Freezing is not guaranteed recovery.
+> FBI complaints document substantial reported financial harm, and financial
+> severity can differ sharply from complaint volume. The methods show how payment,
+> investment and account activities can expose businesses or their customers.
+> To say which industries are affected most, we would need victim industry and
+> industry-specific losses, plus a denominator for comparing exposure fairly.
 
-## Page 6: conclude and invite a specific scope decision
-
-> My draft finding is that reported complaint volume alone is an incomplete
-> measure of financial harm. This dataset supports a descriptive analysis of
-> reported losses and category differences. It does not establish fraud's global
-> revenue ranking or its effect on GDP or the S&P 500. For the final presentation,
-> I propose keeping these three categories and the recent comparison as the core,
-> with the five-year trend and clustering in backup material.
-
-Ask the advisor whether this scope meets the assignment and whether the final
-emphasis should be investment losses or frequency versus severity. Do not offer
-another scan or another model as the default next step. Interpretation and source
-checks are the work to finish first.
+For Monday, ask whether this business-exposure framing and descriptive scope are
+appropriate. Keep industry ranking as an explicit unanswered question rather
+than inferring it from category names. Population adjustment, additional models,
+and company-level cost panels remain future work.
 
 ## Likely questions and direct answers
 
@@ -129,6 +116,20 @@ We retain them as background. Differences in classification notes, count labels,
 and category scopes weaken a fully comparable five-year panel. The recent window
 shares the stated single-type rule and complaint denominator. That is a deliberate
 measurement choice, not an assertion that all other reporting issues disappeared.
+
+**Which industries are affected most?**
+We cannot rank them from this extract. It contains crime categories, not victim
+industry records. We can map the mechanisms to business activities and offer
+illustrative examples, but must not assign category totals to industries.
+
+**Does investment fraud mean losses suffered by investment companies?**
+No. It means deception that induces investors to act on false information.
+Investors are direct victims; legitimate financial firms can be impersonated or
+face indirect consequences. The national category total is not an industry loss.
+
+**Are reported losses the full cost to a business?**
+No. Lost funds are distinct from investigation, disruption, reimbursement and
+other costs. The current tables do not measure the complete cost stack.
 
 **Why these three categories? Is that cherry-picking?**
 It is an explicitly exploratory, purposive comparison with distinct business

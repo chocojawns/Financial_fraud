@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 SOURCE = ROOT / 'analysis' / 'ic3_2021_2025'
 FOCUS = ['Investment', 'Business Email Compromise', 'Phishing/Spoofing']
+DISPLAY_NAMES = {'Investment': 'Investment fraud', 'Business Email Compromise': 'Business email compromise', 'Phishing/Spoofing': 'Phishing/spoofing'}
 metrics = pd.read_csv(SOURCE / 'metrics.csv')
 latest = metrics[metrics.year == 2025].set_index('category').loc[FOCUS]
 prior = metrics[metrics.year == 2024].set_index('category').loc[FOCUS]
@@ -49,10 +50,11 @@ for name in FOCUS:
     count_ratio = latest.loc[name, 'reported_count'] / prior.loc[name, 'reported_count']
     severity_ratio = latest.loc[name, 'loss_per_reported_count_usd'] / prior.loc[name, 'loss_per_reported_count_usd']
     assert abs(count_ratio * severity_ratio - latest.loc[name, 'reported_loss_usd'] / prior.loc[name, 'reported_loss_usd']) < 1e-10
+comparison['display_label'] = [DISPLAY_NAMES[name] for name in comparison.index]
 comparison.to_csv(HERE / 'core_evidence.csv')
 
 plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False})
-labels = ['Investment', 'Business email\ncompromise', 'Phishing /\nspoofing']
+labels = ['Investment fraud', 'Business email\ncompromise', 'Phishing /\nspoofing']
 fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
 for ax, field, divisor, unit in [(axes[0], 'reported_count', 1000, 'Reported complaints (thousands)'),
                                  (axes[1], 'reported_loss_usd', 1e9, 'Reported losses (USD billions; nominal)')]:
@@ -79,7 +81,7 @@ ax.set_xticks(investment.year)
 ax.set_ylim(0, 10)
 ax.set_ylabel('Reported losses (USD billions; nominal)')
 ax.set_xlabel('Annual report year; reporting/classification descriptions changed')
-ax.set_title('Investment: rising reported dollar amounts, with comparability limits')
+ax.set_title('Investment fraud: rising reported dollar amounts, with comparability limits')
 ax.grid(alpha=.15)
 fig.tight_layout()
 for ext in ('png', 'svg'):
@@ -108,19 +110,20 @@ def grid(rows, widths):
     return table
 
 slides = []
-slides.append(('Reported fraud-related harm: what do the numbers show?', [
+slides.append(('Fraud reported to the FBI: losses and business exposure', [
     para('<b>Monday, November 30, 2026 — advisor draft; possible presentation Wednesday, December 2</b>'),
-    para('<b>Question:</b> How did reported financial harm and complaint volume change in selected IC3 fraud-related categories, and what do the differences imply for business measurement?'),
-    para('<b>Main finding:</b> Complaint counts and financial losses can move in different directions. A volume-only interpretation can miss substantial changes in reported harm.'),
-    para('Source window: five annual reports, 2021–2025. Main comparison: 2024–2025. Focus: investment, business email compromise (BEC), and phishing/spoofing as a high-volume comparator.'),
-    para('Scope is IC3 reports, not a US-only fraud census, company-level S&P 500 losses, or criminal revenue.', True)]))
-slides.append(('What the program measures — and how it was checked', [
-    para('Read five annual PDFs → identify tables → pair category counts and losses → retain source pages and hashes → calculate descriptive metrics.'),
-    para('<b>Dataset:</b> 135 main-category/year rows and 10 separate descriptor rows. State extension: 250 state/year rows plus 35 DC/territory rows; retained as supporting material.'),
-    para('<b>Core checks:</b> all 12 count/loss figures for the three focal categories in 2024–2025 match the separate comparison tables in the 2025 report.'),
-    para('<b>Metrics:</b> reported complaints; reported nominal USD losses; loss divided by all complaints; annual changes. Loss/complaint is not median loss or loss per transaction.'),
-    para('<b>Comparability matters:</b> 2021–2022 allow multiple crime types per complaint; 2024–2025 specify one. Earlier count headings and some category labels also change.'),
-    para('Sources: 2021 p.33; 2022 p.32; 2024 p.44; 2025 p.62. Parsing and calculation tests: 23 passing. Optional OpenAI commentary was not used as empirical evidence.', True)]))
+    para('<b>Question:</b> What do FBI-collected fraud complaints show about reported financial losses, and which business activities and types of businesses are exposed to these fraud methods?'),
+    para('<b>Source:</b> the FBI Internet Crime Complaint Center (IC3). Five annual reports, 2021–2025; main comparison 2024–2025.'),
+    para('<b>Focus:</b> investment fraud, business email compromise (BEC), and phishing/spoofing. Financial patterns come from the tables; business examples come from the fraud mechanisms.'),
+    para('<b>Industry question:</b> these tables do not identify which industries lose the most. Crime type is not an industry classification. We can explain exposure pathways without inventing an industry ranking.'),
+    para('Amounts are reported victim losses, not a complete measure of business costs. Category totals include individual and international complainants.', True)]))
+slides.append(('What these fraud labels and numbers mean', [
+    para('<b>Investment fraud:</b> deceptive investment offers based on false information. Investors are the direct victims; the category does not mean legitimate companies making investments.'),
+    para('<b>Business email compromise:</b> deceptive communications that induce unauthorized payments. The FBI definition covers businesses and individuals dealing with suppliers or wire transfers.'),
+    para('<b>Phishing/spoofing:</b> messages or calls impersonating a legitimate company to obtain personal, financial, or login information. This can facilitate fraud; not every complaint reports money lost.'),
+    para('<b>Measurement:</b> complaints, reported nominal USD losses, loss/complaint, and annual changes. Loss/complaint is not median loss or a probability of victimization.'),
+    para('<b>Program:</b> pair table values by category; keep pages and hashes; separate overlapping descriptors; calculate in Python. Twelve focal figures match a second source table.'),
+    para('Definitions: 2025 pp.59–60; core tables pp.7–8 and comparison pp.25–26. Classification notes differ across the five years, so the main annual comparison is 2024–2025.', True)]))
 slides.append(('Finding 1: the volume ranking misses monetary severity', [
     Image(str(HERE/'01_frequency_and_loss.png'), width=710, height=297),
     para('<b>Phishing/spoofing has 7.7× as many complaints as BEC; BEC has 14.1× the reported dollars.</b>'),
@@ -129,28 +132,33 @@ slides.append(('Finding 1: the volume ranking misses monetary severity', [
 change_rows = [['2024–2025 change', 'Complaints', 'USD loss / complaint', 'Total reported loss']]
 for name in FOCUS:
     r = comparison.loc[name]
-    change_rows.append([name, f'{r.count_yoy_percent:+.1f}%', f'{r.loss_per_complaint_change_percent:+.1f}%', f'{r.loss_yoy_percent:+.1f}%'])
+    change_rows.append([DISPLAY_NAMES[name], f'{r.count_yoy_percent:+.1f}%', f'{r.loss_per_complaint_change_percent:+.1f}%', f'{r.loss_yoy_percent:+.1f}%'])
 slides.append(('Finding 2: rising losses do not always mean rising severity', [
     grid(change_rows,[220,130,180,180]), Spacer(1,16),
-    para('<b>Investment:</b> more complaints, lower loss/complaint, higher total loss. Reported losses rose by $2.078 billion.'),
+    para('<b>Investment fraud:</b> more complaints, lower loss/complaint, higher total loss. Reported losses rose by $2.078 billion.'),
     para('<b>Phishing/spoofing:</b> slightly fewer complaints, much higher loss/complaint and total loss.'),
     para('<b>Accounting identity:</b> total loss = complaint count × loss/complaint. The identity explains the arithmetic; it does not identify causes.'),
     para('Changes can reflect case mix, large losses, detection, reporting, or actual harm. These aggregate data cannot separate those explanations.', True)]))
-slides.append(('Context is evidence to interpret — not a causal verdict', [
-    para('<b>Observed:</b> the category patterns on the previous slides.'),
-    para('<b>Documented context:</b> the 2025 report describes synthetic messages and voice cloning. Its overlapping AI descriptor records 22,364 complaints and $893 million in losses. That is reported AI-associated harm, not proof AI caused the overall increase.'),
-    para('<b>Business relevance:</b> BEC concerns payment deception. The report also describes the Financial Fraud Kill Chain: $679 million frozen across 3,900 initiations in 2025. Frozen is not necessarily returned.'),
-    para('<b>Interpretation:</b> prevention and response deserve separate measurement. Proposed outcomes include realized loss, verification compliance, response time, funds returned, and control costs.'),
-    para('Sources: 2025 IC3 report pp.17, 39–40. Context is contemporaneous to the study period, not a fresh review of 2026 news. No intervention effect or AI attribution is estimated.', True)]))
-slides.append(('What I can defend — and the scope I propose', [
-    para('<b>Defensible conclusion:</b> reported frequency and financial severity provide different signals. Investment and BEC show growing loss totals without rising loss/complaint; phishing/spoofing shows the opposite frequency pattern.'),
-    para('<b>Original motivation:</b> investigate the scale and business relevance of fraud. Victim losses do not establish that fraud ranks second in revenue generation or quantify GDP effects.'),
-    para('<b>Keep the final project focused:</b> three focal categories, a recent comparable annual comparison, qualified five-year background, and source-supported context.'),
-    para('<b>Advisor discussion:</b> Is this descriptive scope sufficient? Should the final emphasis be investment losses or the frequency-versus-severity contrast?'),
-    para('Future work only: population-adjusted states, exposure denominators, company loss/cost panels, inflation adjustment, and causal evaluation. No extra scan is required for this draft.', True)]))
+business_rows = [
+    ['Fraud method', 'Exposed business activity', 'Illustrative business types'],
+    ['BEC / payment deception', 'Supplier payments and changed bank instructions', 'Wholesalers, construction firms, professional-service firms'],
+    ['Investment fraud', 'Investment offers and customer relationships', 'Brokerages, investment platforms, financial advisers'],
+    ['Phishing / spoofing', 'Customer logins, employee credentials and brand identity', 'Banks, online retailers, payment services; any business with online accounts'],
+]
+slides.append(('Which business activities are exposed?', [
+    grid(business_rows,[170,245,295]), Spacer(1,12),
+    para('<b>Direct impact:</b> a business can lose funds through a diverted payment. Customers can instead be the direct victims, while a legitimate firm is impersonated or involved in the payment process.'),
+    para('<b>Potential indirect impacts:</b> investigation time, customer support, reimbursement, disruption, and loss of trust. These are business-impact channels; this dataset does not quantify them.'),
+    para('This is an illustrative mechanism-based mapping, not an observed industry ranking. It does not assign the category loss totals to these businesses. Source definitions: 2025 IC3 report pp.59–60.', True)]))
+slides.append(('What we found — and what business ranking would require', [
+    para('<b>Finding:</b> complaint counts and financial losses provide different signals. BEC has much fewer complaints than phishing/spoofing but much greater reported dollar loss. Investment fraud losses rise even as loss per complaint falls.'),
+    para('<b>Business meaning:</b> payment handling, investment relationships, and account access create distinct exposure pathways. Reported category totals identify harms worth examining, not losses attributable to a particular industry.'),
+    para('<b>Which businesses are affected most?</b> We cannot rank industries from these tables. That requires victim industry, business versus individual status, industry-specific loss data, and exposure denominators.'),
+    para('<b>Defensible conclusion:</b> FBI complaints document substantial reported financial harm and illuminate business exposure. They do not establish total corporate costs, company-level S&P 500 losses, or fraud revenue.'),
+    para('Keep the draft focused on reported harm, business mechanisms, and explicit evidence limits. Industry rankings, population adjustment, full-cost estimates, and causal explanations remain future work.', True)]))
 slides.append(('Appendix A: five-year background needs a qualification', [
     Image(str(HERE/'02_investment_background.png'), width=710, height=320),
-    para('Annual reported investment losses rise from $1.456B to $8.649B: +494% nominal. This is a comparison of published amounts, not a clean estimate of growth in underlying fraud incidence.', True),
+    para('Annual reported investment-fraud losses rise from $1.456B to $8.649B: +494% nominal. This is a comparison of published amounts, not a clean estimate of growth in underlying fraud incidence.', True),
     para('Early reports permit multiple crime types per complaint; later reports specify one. The notes do not quantify the effect of this difference. We do not assume a precise policy-change date or adjust away an unknown effect.', True)]))
 method=json.loads((SOURCE/'method.json').read_text())
 slides.append(('Appendix B: clustering is exploratory supporting work', [
@@ -170,8 +178,12 @@ for index,(title,body) in enumerate(slides):
 def footer(canvas,doc):
     canvas.setFont('DeckSans',8)
     canvas.setFillColor(colors.HexColor('#596772'))
-    canvas.drawString(38,17,'IC3 research draft | observed patterns, documented context, explicit limits')
+    canvas.drawString(38,17,'FBI IC3 fraud analysis | reported losses and business exposure')
     canvas.drawRightString(803,17,str(doc.page))
 
 SimpleDocTemplate(str(HERE/'MONDAY_REVIEW_DRAFT.pdf'),pagesize=landscape(A4),leftMargin=38,rightMargin=38,topMargin=28,bottomMargin=32).build(story,onFirstPage=footer,onLaterPages=footer)
 print('Built PDF, two source-based figures, and core_evidence.csv. Core source checks passed.')
+
+# Matplotlib SVG paths need no trailing spaces; keep generated diffs clean.
+for path in HERE.glob("*.svg"):
+    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")

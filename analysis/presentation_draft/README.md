@@ -6,36 +6,49 @@
 are backup material. Read [speaking notes and likely questions](SPEAKING_NOTES.md)
 before the meeting. Exact focal figures are in [core_evidence.csv](core_evidence.csv).
 
-## One question and one main finding
+## What this analysis is about
 
-**Question:** How did reported financial harm and complaint volume change in
-selected IC3 fraud-related categories, and what do those differences imply for
-business measurement?
+**Title:** Fraud reported to the FBI: losses and business exposure.
 
-**Main finding:** Complaint volume alone does not describe changes in reported
-financial harm. Investment and BEC losses rose while loss per complaint fell;
-phishing/spoofing losses rose sharply despite slightly fewer complaints.
+**Question:** What do FBI-collected fraud complaints show about reported financial
+losses, and which business activities and types of businesses are exposed to these
+fraud methods?
 
-This is a descriptive, data-first study. Technology is contextual evidence, not
-a presumed cause. The project does not estimate national GDP effects, company
-losses, causal effects, or fraud's rank among global revenue generators.
+The source is the FBI Internet Crime Complaint Center (IC3). The main examples
+are **investment fraud**, **business email compromise**, and **phishing/spoofing**.
+Investment fraud is a scam category, not a company or ordinary investment activity.
+The raw source table calls it Investment; display labels clarify that meaning.
+
+**What we found:** complaint volume and reported dollars can give different
+signals. Business impacts need to be discussed through the affected process:
+supplier payments, investment relationships, or customer/employee account access.
+Direct victim losses and possible indirect operating costs are different measures.
+The published amounts do not capture all business costs and do not all belong to
+business victims. BEC itself includes individuals as well as businesses.
+
+**Can we identify which businesses are affected most?** Not quantitatively from
+these tables. They classify crime methods, not industries or victim firms. The
+[business exposure map](business_exposure_map.csv) gives illustrative business
+types and plausible impact channels; it is not an observed industry ranking.
+The investment-fraud amount is not a loss total for legitimate investment firms.
+Ranking industries would require industry-specific victim/loss observations and
+an exposure denominator such as firms, transactions, or payments at risk.
 
 ## Presentation sequence
 
-1. Research question, main finding, and scope.
-2. Source, program logic, validation, and measurement definitions.
-3. 2025 cross-section: complaint volume and money rank differently.
-4. 2024–2025 changes: frequency versus financial severity.
-5. Documented context and business interpretation, separated from causal claims.
-6. Conclusion and focused advisor discussion.
-7. Backup: the five-year investment series and comparability limitation.
-8. Backup: k-means method, result, and transformation sensitivity; state scope.
+1. FBI-collected fraud reports, business relevance, and the research question.
+2. Clear fraud definitions and what the program measures.
+3. 2025 comparison: complaint volume and reported dollars rank differently.
+4. 2024–2025 changes in complaints, loss/complaint, and total losses.
+5. Business activity/exposure map; direct versus possible indirect impacts.
+6. Defensible business conclusions and the data needed for an industry ranking.
+7. Backup: five-year investment-fraud series and comparability limits.
+8. Backup: exploratory k-means and state scope.
 
-The three focal categories are purposively selected: investment connects to
-financial harm, BEC to business payments, and phishing/spoofing provides a
-high-volume contrast. They are not a representative sample or the full set of
-fraud. Phishing can also facilitate crimes without directly causing loss in its
-own complaint category.
+The three focal categories are purposively selected illustrations, not a
+representative sample or a ranking of every fraud type. Phishing/spoofing can
+facilitate fraud without a financial loss appearing in its own complaint category.
+AI is not the assumed explanation or the main story. No new scan is required.
 
 ## Why the main comparison uses 2024–2025
 

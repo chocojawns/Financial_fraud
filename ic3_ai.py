@@ -6,6 +6,7 @@ import os
 import sys
 
 LIMITATIONS = [
+    'Crime categories are not industries: no victim-industry ranking or company cost totals are available; business exposure examples are illustrative and category losses must not be assigned to sectors.',
     'Report-wide category totals include international complaints (2025 report p.24); do not label these category aggregates US-only.',
     'Classification notes differ: 2021–22 allow multiple crime types per complaint; 2024–25 specify one. Five-year category changes are not clean like-for-like incidence growth; the exact change date and effect are not established.',
     'Reported internet-crime victim losses are not criminal revenue or S&P 500 company losses.',
