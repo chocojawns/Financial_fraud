@@ -94,3 +94,16 @@ human interpretation and source checking remain required.
 
 **Current boundary:** no new scan, dataset, model, or additional slide storyline
 is needed until the question-to-data match is resolved.
+
+
+## December 4 extension request
+
+The user requested matched population, a fifteen-year history where available,
+and 10-K follow-up for companies in states with large observed increases.
+Target years are 2011–2025. This authorizes a source-coverage extension; it does
+not establish that complete comparable state tables exist for all fifteen years.
+
+[The historical coverage stage](ic3/history/README.md) is implemented first.
+Normalized rates and company selection depend on verifying those sources. The
+headquarters/complainant-location mismatch and lack of business-victim indicators
+remain explicit limits: a filing cannot be treated as the cause of a state increase.

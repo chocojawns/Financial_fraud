@@ -159,3 +159,6 @@ market-return data. No LLM or API key has been added.
 
 
 [Monday advisor draft and possible Wednesday presentation](analysis/presentation_draft/README.md): PDF, speaking notes, source checks, and likely questions.
+
+
+[2011–2025 population and company-follow-up extension: source-coverage stage](ic3/history/README.md). Run `python history_coverage.py` before attempting the fifteen-year analysis.
