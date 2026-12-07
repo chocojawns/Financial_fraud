@@ -47,3 +47,15 @@ history. It is reference material, not part of the active workflow.
 Git keeps existing untracked files when pulling updates. If old local output
 folders remain on your laptop, move them into `nonworkingdir/`; a fresh clone
 has the clean layout above. Your `.venv` can remain as a hidden local environment.
+
+## Presentation note: a missing match is not necessarily missing data
+
+The 2011 report's PDF page 26 spells Oregon **“Orgeon.”** Our exact state-name
+search detected 49 state names even though Oregon's row was present under that
+spelling. This illustrates why automated coverage flags need source inspection.
+When extracting records, preserve the original label and explicitly normalize
+this spelling to Oregon; do not silently drop the state or treat its value as zero.
+
+Page 26's heading and footnote also describe an average-loss measure with a
+population adjustment. Its formula still needs verification before analytical use;
+it must not be labeled total loss per 100,000 residents without that check.
