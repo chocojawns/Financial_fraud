@@ -11,11 +11,10 @@ ic3/input/category_data.csv
 .venv/
 
 # The current workflow keeps these local, alongside the scripts.
-/source_coverage.json
-/*_IC3Report.pdf
-/nst-est*-alldata.csv
-/NST-EST*-ALLDATA.csv
+/fraud and state/*_IC3Report.pdf
+/fraud and state/nst-est*-alldata.csv
+/fraud and state/NST-EST*-ALLDATA.csv
 # Preserve ignored local inputs after archiving the old project layout.
-/nonworkingdir/ic3/input/*.pdf
-/nonworkingdir/ic3/input/category_data.csv
-/nonworkingdir/inputs/*.json
+/nonWorkingDirectory/ic3/input/*.pdf
+/nonWorkingDirectory/ic3/input/category_data.csv
+/nonWorkingDirectory/inputs/*.json
