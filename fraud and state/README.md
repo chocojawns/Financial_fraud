@@ -45,17 +45,49 @@ folder. The analysis script reads that file directly. No path prompt, extra
 output folders, cache folder, arguments, or API key. Neither script imports
 anything from the archive. A separate AI program is not being added now.
 
-## Current stage
+## Current data stage
 
-The JSON contains report/source coverage and candidate table text, not a verified
-15-year state-loss dataset. The analysis currently loads its `ic3_reports` section
-into a DataFrame: one row is an annual report's coverage record. We are checking
-what each table measures before adding calculations.
+The supplied `source_coverage.json` now includes **750 state-year loss records**:
+50 states for 2011–2025. `state_losses` contains raw nominal USD totals, source
+pages, exact table-row text and report checksums. Counts, percentages, per-capita
+rates, average-loss tables, offender amounts, age subsets and crypto subsets are
+not mixed into these loss values. DC, territories and unknown locations are excluded.
+The original `ic3_reports` source inventory is retained separately.
 
-Research direction: reported fraud losses relative to state economic output.
-Victim losses, offender data, complaint shares, population rates, and conditional
-averages must remain distinct. Overall internet-crime totals cannot automatically
-be relabeled fraud-only. A loss/GDP comparison is not an estimate of GDP destroyed.
+All 250 figures for 2021–2025 match the previously checked state dataset exactly.
+Older rows were extracted from the inspected total-victim-loss pages; wrapped
+names and the 2012 cent amounts are preserved. These checks establish extraction
+coverage, not a census of crime or an unchanged reporting process across years.
+
+**These are overall reported internet-crime losses, not fraud-only or business-only
+losses.** The study must use that accurate scope unless a fraud-specific geographic
+breakdown is obtained. The earlier Census files were validated, but their actual
+population values were not saved by the original coverage audit. No population
+division has been applied to the raw loss records.
+
+## Retrieve only the missing GDP
+
+With the supplied JSON in this folder, run:
+
+```powershell
+python iC3Data.py
+```
+
+It reuses the collected reports and requests annual current-dollar GDP through
+five FRED CSV downloads (ten state series per request). No API key is needed.
+The original provider is BEA. The fixed NGSP series family uses millions of
+current dollars; the collector converts to USD and keeps the source values,
+series identifiers, links and checksums. Missing years stay missing. It prints
+the years with all 50 state GDP observations.
+
+The cloud could not retrieve live FRED data. The downloader was checked with
+mocked CSV responses, including units and missing-year handling. **No real GDP
+values or loss/GDP results are included yet.** A successful laptop retrieval and
+source-unit check are required before calculating the economic comparison.
+
+Run `python iC3Analysis.py` to inspect the 750 loss records. It prints GDP coverage
+but does not yet calculate ratios. Keep the distinction between a reported
+loss/GDP scale measure and an effect of fraud on GDP.
 
 ## Keep the data on GitHub
 
