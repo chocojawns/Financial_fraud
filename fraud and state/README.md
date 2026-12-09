@@ -1,114 +1,66 @@
-# Fraud and state economies
+# Reported Internet-Crime Losses and State Economies
 
-This is the working folder. Open **fraud and state** in VS Code and use its terminal.
-Keep the scripts, JSON, and current project outputs together here.
+**Question:** Are reported internet-crime losses growing faster than state economic output, and where is that pattern most pronounced?
+
+The study covers **50 states, 2016–2025**, using public FBI IC3 reports and BEA annual nominal state GDP accessed through FRED. The simulated audience is a financial-services fraud-risk conference: bank fraud directors, payment-risk managers, compliance leaders, and analytics professionals.
+
+## Presentation and reading
+
+- [PowerPoint presentation](Reported_Internet_Crime_Losses_and_State_Economies.pptx): 12 main slides plus 4 backup slides, with embedded speaker notes. Approximately 22 minutes of planned material; rehearse to check your pace.
+- [Combined research reference PDF](Research_Reference.pdf): the submission write-up, defense guide, speaker notes, and computational appendix in one file. PDF bookmarks navigate the sections. Detailed tables use wide pages.
+- [Submission write-up](writeup.md): the research narrative, findings, and sources.
+- [Defense guide](defense_guide.md): statistical explanations, skeptical questions, and interpretation limits.
+- [Speaker notes](speaker_notes.md): slide-by-slide speaking guide.
+- [Detailed analysis](analysis.md): computational tables and sensitivity checks.
+
+## Run the analysis
+
+Open **fraud and state** in VS Code. Keep these files together:
 
 ```text
-fraud and state/
-    README.md
-    iC3Data.py
-    iC3Analysis.py
-    source_coverage.json     Your collected data; put the existing file here
-    analysis.md              Write-up, when we produce it
-    presentation             When ready
-    graph images             When generated
-
-nonWorkingDirectory/         All previous work; outside the working folder
+iC3Analysis.py
+source_coverage.json
+ic3_report_text.json
 ```
 
-Only README.md and the two Python scripts are committed in this working folder
-so far. No empty JSON, presentation, or write-up has been manufactured.
-
-## Run in the VS Code terminal
-
-Install the two required packages once:
+Install the packages once in your Python environment:
 
 ```powershell
-python -m pip install pandas pypdf
+python -m pip install pandas numpy scikit-learn threadpoolctl
 ```
 
-If you already collected the data, move your existing `source_coverage.json` into
-this folder and run:
+Then run:
 
 ```powershell
 python iC3Analysis.py
 ```
 
-To collect again only when needed:
+No arguments, API keys, or live requests are needed. The program writes `analysis.md` beside itself. It does not rebuild the presentation or prose documents automatically.
+
+`source_coverage.json` contains 750 annual state-loss observations and 750 nominal GDP observations for 2011–2025, including source references. The analysis selects 2016–2025. `ic3_report_text.json` preserves 15 annual PDF text extractions and 500 state-year webpage reports for 2016–2025, along with source links and the collector's historical error log. Historical errors do not imply missing final state coverage. Population-source metadata are not population observations.
+
+`iC3Data.py` is the earlier annual-source/GDP collector; it is not needed to run the supplied analysis and does not reproduce the later full state-webpage collection. The preserved JSON files are the input snapshots for this study. Do not rerun collection merely to read the presentation.
+
+## What the comparison means
+
+IC3 reports financial losses; GDP supplies economic scale. Combining them describes reported losses relative to annual economic output. It does **not** identify a causal effect on GDP, total unreported fraud, criminal revenue, company-specific losses, or a customer's probability of victimization.
+
+- Annual state totals and state-webpage category snapshots do not consistently reconcile. They remain separate source series.
+- Thirteen exact category labels appear throughout the period. Matching labels alone do not establish unchanged definitions.
+- Selected categories are not an exhaustive fraud total; internet crime is broader than fraud.
+- Undefined percentage changes are not assigned zero. Cluster assignments are exploratory and sensitive to extreme observations.
+- DC, territories, foreign locations, and unknown locations are excluded from the 50-state comparisons.
+
+The write-up and defense guide document these limitations and the additional rank, breadth, and cluster-sensitivity checks.
+
+## Repository layout
+
+All current files are in this working folder. Earlier EDGAR work and experiments remain in `nonWorkingDirectory`, outside the active project. Extra clones and untracked folders on a laptop are not removed by Git pull.
+
+From your existing repository's terminal, update with:
 
 ```powershell
-python iC3Data.py
+git pull --ff-only origin main
 ```
 
-The data script writes `source_coverage.json` directly into the current working
-folder. The analysis script reads that file directly. No path prompt, extra
-output folders, cache folder, arguments, or API key. Neither script imports
-anything from the archive. A separate AI program is not being added now.
-
-## Current data stage
-
-The supplied `source_coverage.json` now includes **750 state-year loss records**:
-50 states for 2011–2025. `state_losses` contains raw nominal USD totals, source
-pages, exact table-row text and report checksums. Counts, percentages, per-capita
-rates, average-loss tables, offender amounts, age subsets and crypto subsets are
-not mixed into these loss values. DC, territories and unknown locations are excluded.
-The original `ic3_reports` source inventory is retained separately.
-
-All 250 figures for 2021–2025 match the previously checked state dataset exactly.
-Older rows were extracted from the inspected total-victim-loss pages; wrapped
-names and the 2012 cent amounts are preserved. These checks establish extraction
-coverage, not a census of crime or an unchanged reporting process across years.
-
-**These are overall reported internet-crime losses, not fraud-only or business-only
-losses.** The study must use that accurate scope unless a fraud-specific geographic
-breakdown is obtained. The earlier Census files were validated, but their actual
-population values were not saved by the original coverage audit. No population
-division has been applied to the raw loss records.
-
-## Retrieve only the missing GDP
-
-With the supplied JSON in this folder, run:
-
-```powershell
-python iC3Data.py
-```
-
-It reuses the collected reports and requests annual current-dollar GDP through
-five FRED CSV downloads (ten state series per request). No API key is needed.
-The original provider is BEA. The fixed NGSP series family uses millions of
-current dollars; the collector converts to USD and keeps the source values,
-series identifiers, links and checksums. Missing years stay missing. It prints
-the years with all 50 state GDP observations.
-
-The cloud could not retrieve live FRED data. The downloader was checked with
-mocked CSV responses, including units and missing-year handling. **No real GDP
-values or loss/GDP results are included yet.** A successful laptop retrieval and
-source-unit check are required before calculating the economic comparison.
-
-Run `python iC3Analysis.py` to inspect the 750 loss records. It prints GDP coverage
-but does not yet calculate ratios. Keep the distinction between a reported
-loss/GDP scale measure and an effect of fraud on GDP.
-
-## Keep the data on GitHub
-
-The working JSON is no longer ignored. From this working folder, after it exists:
-
-```powershell
-git add source_coverage.json
-git commit -m "Add collected IC3 source data"
-git push origin main
-```
-
-## Presentation note
-
-The 2011 report's PDF page 26 spells Oregon **Orgeon**. Our name search detected
-49 states even though Oregon's row was present. Preserve the original label and
-normalize this spelling explicitly when extracting data; do not assume the value
-is missing or zero. The same page's average-loss formula still needs verification
-before using it as a total-loss or per-capita measure.
-
-## Old folders on your laptop
-
-GitHub contains one working folder and one archive. Git cannot remove separate
-clones or untracked output folders already on your laptop. Keep those intact
-until their useful data have been moved; open only this working folder in VS Code.
+Git may ask you to commit or preserve local changes first; do not discard your local work merely to force a pull.
