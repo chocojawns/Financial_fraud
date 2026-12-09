@@ -48,7 +48,7 @@ Source: BEA nominal GDP via FRED NGSP series; IC3 annual state totals
 
 Suggested time: 2 minutes
 
-This slide defines the observation window without turning the talk into a software demonstration. There are 50 states, ten annual observations per state, and nine consecutive changes between 2016 and 2025. The 500 general state reports provide victim counts and reported dollar losses by crime type. The annual report state totals are a separate source series paired with GDP. Thirteen labels appear in every state and year, giving a candidate long-period category comparison. We do not sum the subsets and call them all fraud. Recent matching categories can be examined separately even if an older label differs. Explain the two analytical views: overall reported losses compared with economic output, and category-specific changes within states. We chose a complete 2016–2025 window and stopped collecting rather than expanding the scope indefinitely. Detailed source checks are in the appendix, including the fact that state webpage category sums do not consistently reconcile with annual state totals. That is why the two series are not presented as a perfectly additive breakdown. Rehearsal reminder: Collection used published PDFs and state webpages; the study makes no blanket claim that IC3 has no API.
+This slide defines the observation window without turning the talk into a software demonstration. There are 50 states, ten annual observations per state, and nine consecutive changes between 2016 and 2025. The 500 general state reports provide victim counts and reported dollar losses by crime type. The annual report state totals are a separate source series paired with GDP. Thirteen labels appear in every state and year, giving a candidate long-period category comparison. We do not sum the subsets and call them all fraud. Recent matching categories can be examined separately even if an older label differs. Explain the two analytical views: overall reported losses compared with economic output, and category-specific changes within states. We chose a complete 2016–2025 window and stopped collecting rather than expanding the scope indefinitely. Detailed source checks are in the appendix, including the fact that state webpage category sums do not consistently reconcile with annual state totals. That is why the two series are not presented as a perfectly additive breakdown. Rehearsal reminder: Collection used published PDFs and state webpages; the study makes no blanket claim that IC3 has no API. The full study includes 50 states times nine annual intervals, or 450 state-level changes. For each year the ratio is losses divided by that year’s nominal GDP; the change is calculated between consecutive ratios. It is not percentage loss growth divided by GDP. The detailed outlier illustration shown later uses only the 50 changes from 2024 to 2025.
 
 Source: 50-state IC3 annual/state sources, 2016–2025; matching nominal GDP
 
@@ -76,7 +76,7 @@ The graph uses two panels so dollars lost and economic output retain their own u
 
 Source: IC3 annual 50-state totals; BEA/FRED, annual nominal GDP
 
-## Slide 10: 49 states saw reported losses outpace GDP growth
+## Slide 10: 2024–2025: losses outpaced GDP in 49 states
 
 Suggested time: 2 minutes
 
