@@ -6,7 +6,7 @@ The study covers **50 states, 2016–2025**, using public FBI IC3 reports and BE
 
 ## Presentation and reading
 
-- [PowerPoint presentation](Reported_Internet_Crime_Losses_and_State_Economies.pptx): 12 main slides plus 4 backup slides, with embedded speaker notes. Approximately 22 minutes of planned material; rehearse to check your pace.
+- [PowerPoint presentation](Reported_Internet_Crime_Losses_and_State_Economies.pptx): 13 main slides plus 5 backup slides, with embedded speaker notes. Approximately 22 minutes of planned material; rehearse to check your pace.
 - [Combined research reference PDF](Research_Reference.pdf): the submission write-up, defense guide, speaker notes, and computational appendix in one file. PDF bookmarks navigate the sections. Detailed tables use wide pages.
 - [Submission write-up](writeup.md): the research narrative, findings, and sources.
 - [Defense guide](defense_guide.md): statistical explanations, skeptical questions, and interpretation limits.

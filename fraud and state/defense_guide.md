@@ -96,9 +96,9 @@ Use the same year's dollars in both numerator and denominator. Moving the displa
 
 ## Responding to interruptions without evasion
 
-Answer the actual question in one sentence, then point to the relevant slide. For example: “No, the 41.7% figure is a change in the loss/GDP ratio for 2024–2025, not GDP growth; slide 9 shows the distribution.” Do not promise that an answer is on the next slide if it is not there.
+Answer the actual question in one sentence, then point to the relevant slide. For example: “No, the 41.7% figure is a change in the loss/GDP ratio for 2024–2025, not GDP growth; slide 10 shows the distribution.” Do not promise that an answer is on the next slide if it is not there.
 
-History and intake: slide 2. Definitions and reporting scope: slide 3. Dataset scope: slide 6; detailed source checks: appendix slide 16. Units and calculation: slide 7. Overall trend: slide 8. Statistics: slide 9. Recent category examples: slide 10. Clustering: slide 11. Business interpretation: slide 12. Volume-versus-dollar comparison, methodological questions, and source inventory: appendix slides 13–15.
+Introduction: slide 1. Research question: slide 2. IC3 history and intake: slide 3. Reported measures: slide 4. GDP and nominal dollars: slide 5. Dataset scope: slide 6. Data preparation and comparability: slide 7. Units and calculation: slide 8. Overall trend: slide 9. Statistics: slide 10. Recent category examples: slide 11. Clustering: slide 12. Business interpretation: slide 13. Volume-versus-dollar comparison: appendix slide 14. Methodological questions: slide 15. Sources: slide 16. Detailed source checks: slide 17. Research progression: slide 18.
 
 An acceptable expert answer is: “I checked that and the sources do not reconcile, so I have not used the category sum as an exact decomposition.” Another is: “That would need a matching exposure denominator we did not collect.” Knowledgeable restraint is stronger than supplying an unsupported explanation.
 
