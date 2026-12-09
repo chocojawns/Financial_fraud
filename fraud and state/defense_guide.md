@@ -20,6 +20,10 @@ The business value is comparative scale. In 2025, raw loss dollars and GDP had a
 
 A bank choosing where to investigate should inspect raw dollars, growth, category patterns, and its own relevant exposure. State GDP does not measure payment volume, customer assets, customer counts, online activity, or the population eligible for a specific scam. Victim-reported location and location of economic production are not perfectly matched concepts. Explain this limitation before treating the ratio as a risk indicator.
 
+## The clearest why-GDP example
+
+In 2025 Nevada reported $302,235,247 in losses with nominal GDP of $281,376,700,000. Louisiana reported $105,440,238 with GDP of $342,321,200,000. The reported-loss amounts per $1 million of output were $1,074.13 and $308.02, respectively: approximately 3.5 times apart. Louisiana had the larger economy, yet Nevada had higher reported losses both in dollars and relative to output. This is the highest–lowest contrast across the 50 states that year, not a typical difference. The percentage shares are 0.1074% and 0.0308%, small relative to GDP. Do not imply a massive GDP effect, adjustment for population, or a 3.5-fold difference in individual risk. This example is on slide 5.
+
 ## Three additional checks and what they contribute
 
 **Meaning check:** Compare raw and normalized ranks. The difference above shows that the economic denominator changes what is highlighted. It does not prove GDP normalization removes demographic or reporting differences.
